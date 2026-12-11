@@ -1,189 +1,135 @@
+# EnvFactory
+
+EnvFactory reads an OpenAPI description of a web API, works out which calls depend on which, checks those dependencies by calling a local test server, and samples sequences of calls that an agent could be trained on.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://automate-capture.github.io/envfactory/)
+
+**Status:** an experimental implementation, installed from source, not published to PyPI. The repository has a small test file (`tests/test_envfactory.py`, 19 test functions) that runs against one example API; it has not been tried on other API descriptions, and it records no results from training an agent.
+
 <p align="center">
-  <img src="assets/hero.png" alt="EnvFactory" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/pipeline-dark.svg">
+    <img src="docs/assets/figures/pipeline-light.svg" alt="EnvFactory reads an OpenAPI file, infers which endpoint produces the value another endpoint needs, checks each dependency by calling the endpoints on a local sandbox server, and samples call sequences along the confirmed edges. The example trace creates a project, creates a task in it with the project id, and reads the task back with the task id." width="820">
+  </picture>
 </p>
 
-<h1 align="center">EnvFactory</h1>
+## The idea
 
-<p align="center">
-  <strong>Synthetic environments for training robust tool-use agents via trajectory synthesis.</strong>
-</p>
+An agent that uses tools has to call an API in the right order: you cannot create a task before the project that holds it exists, and you need the new task's id to read it back. Training such an agent needs many realistic call sequences, and writing them by hand does not scale.
 
-<p align="center">
-  <a href="https://github.com/Automate-Capture/envfactory/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/Automate-Capture/envfactory"><img src="https://img.shields.io/badge/python->=3.10-brightgreen" alt="Python >= 3.10"></a>
-  <a href="https://github.com/Automate-Capture/envfactory"><img src="https://img.shields.io/badge/tests-283-success" alt="Tests: 283"></a>
-</p>
+EnvFactory gets them from the API description. It looks for places where a response field (`id`, `task_id`) matches the name of a path parameter in another call, treating that as a *dependency*: the first call must run before the second and supplies its input. It then tries each dependency for real against a sandbox server and marks it *confirmed* when the dependent call succeeds. Finally it walks the graph of confirmed dependencies at random, filling in each call with values from earlier responses, and records each walk as a trace.
 
----
-
-EnvFactory is a Python package for building and verifying stateful API environments used in agent training. It automatically infers endpoint dependencies, synthesizes realistic request trajectories, and validates execution paths—enabling reproducible training of agentic systems on complex tool-use tasks.
-
-Whether you're building agents that orchestrate microservices, manage cloud APIs, or interact with multi-step business processes, EnvFactory handles the infrastructure for creating safe, observable, and calibrated training environments without modifying your existing API schemas.
-
----
-
-## Quick Start
+## Install
 
 ```bash
-pip install envfactory
+pip install git+https://github.com/Automate-Capture/envfactory.git
+pip install pyyaml networkx faker flask
 ```
+
+Python 3.10 or later. The distribution and the Python package are both named `envfactory`. The second line is needed because `pyproject.toml` declares only `requests`, while the code also imports `yaml`, `networkx`, `faker` and `flask`.
+
+To work on it locally:
+
+```bash
+git clone https://github.com/Automate-Capture/envfactory.git
+cd envfactory
+pip install -e ".[dev]" pyyaml networkx faker flask
+pytest tests/ -v
+```
+
+## Try it
+
+The repository ships a five-endpoint example API, `tests/fixtures/task_api.yaml` (create a project, create, list, get and delete tasks). This follows the test in `tests/test_envfactory.py`:
 
 ```python
-from envfactory import EnvFactory, EnvironmentVerifier, TrajectorySynthesizer
-from envfactory.schema_ingestion import SchemaLoader
+from envfactory import EnvironmentVerifier, TrajectorySynthesizer
+from envfactory.sandbox_server import SandboxServer
+from envfactory.schema_ingestion import SchemaIngester
 
-# Load your OpenAPI specification
-loader = SchemaLoader()
-spec = loader.load("path/to/openapi.yaml")
+spec = SchemaIngester().load("tests/fixtures/task_api.yaml")
 
-# Infer dependencies between endpoints
-verifier = EnvironmentVerifier()
-dag = verifier.verify(spec)
+# verify() starts its own sandbox, calls each endpoint, and stops it again.
+dag = EnvironmentVerifier().verify(spec)
+print(dag.confirmed_edges)      # list of (producer, consumer) operation ids
 
-# Synthesize training trajectories
-sampler = TrajectorySynthesizer(dag)
-trajectory = sampler.sample()
+# Sampling replays calls against a running server.
+sandbox = SandboxServer()
+base_url = sandbox.start()
+try:
+    sampler = TrajectorySynthesizer(base_url)   # the class is TrajectorySampler
+    traces = sampler.sample(dag, min_depth=2, max_depth=3, n_trajectories=3)
+    for trace in traces:
+        print(trace.depth, [step.endpoint_id for step in trace.steps])
+finally:
+    sandbox.stop()
 ```
 
-## What Can You Do?
+This prints the confirmed dependencies, then one line per trace with its length and the endpoint names in order. The traces are random, so they differ between runs.
 
-### Dependency Inference
-Automatically discover causal relationships between API endpoints by analyzing parameter types and response schemas.
+**A limit to know about.** The sandbox server (`sandbox_server.py`) is a fixed in-memory task-management API with five routes under `/projects` and `/tasks`. It does not read your specification. When you verify a different API, its calls are sent to those same routes, so calls to any other path return an error and their dependencies stay unconfirmed. Verifying an arbitrary API against a matching server is not implemented.
 
-```python
-from envfactory.dependency_inference import DependencyInferrer
+## How it works
 
-inferrer = DependencyInferrer()
-dependency_graph = inferrer.infer(endpoints)
-```
+| Step | Class | What it does |
+|---|---|---|
+| Read | `SchemaIngester.load` | Parses an OpenAPI 3 or Swagger 2 file, or URL, into a `NormalizedSpec` of `EndpointDef` objects. `$ref` references are resolved. |
+| Infer | `DependencyInferrer.infer` | Builds a directed graph (`networkx.DiGraph`) with one node per endpoint. For each path parameter it picks the best-matching field in a successful (2xx) response of another endpoint, by name similarity and type. It also links `POST` endpoints to the `PUT`, `PATCH` and `DELETE` endpoints under their path. |
+| Verify | `EnvironmentVerifier.verify` | Runs the endpoints in dependency order against the sandbox using generated fake request bodies, stores each response in a `SessionState`, and marks an edge `confirmed` when the dependent call returns 2xx. A failure is retried once with a value of the same name from any other endpoint. Returns a `VerifiedDAG` with `graph`, `session_state`, `failures`, and the `confirmed_edges` and `unconfirmed_edges` properties. |
+| Sample | `TrajectorySampler.sample` | Random walks over the graph, preferring confirmed edges and weighting by match score. Returns a list of `ExecutionTrace`, each holding `ExecutionStep` records (endpoint, resolved URL, request body, status code, response, resolved parameters). |
 
-### Environment Verification
-Validate that your API schema is executable and that all parameter dependencies can be resolved.
+`from envfactory import EnvFactory` is another name for `EnvironmentVerifier`, and `TrajectorySynthesizer` is another name for `TrajectorySampler`.
 
-```python
-verified_dag = verifier.verify(spec)
-confirmed = verified_dag.confirmed_edges()
-unconfirmed = verified_dag.unconfirmed_edges()
-```
+## What was not measured
 
-### Trajectory Synthesis
-Generate realistic request sequences grounded in your schema's dependency structure and constrained by parameter resolution.
+The repository contains no measurement of how well inferred dependencies match the true ones, how varied the traces are, or whether an agent trained on them improves. The word "calibrated" in the project description and the docs site has no counterpart in the code: nothing calibrates the traces.
 
-```python
-sampler = TrajectorySynthesizer(verified_dag)
-depth = sampler.depth()
-trajectory = sampler.sample()
-```
+## Reference
 
-### Stateful Session Management
-Track parameter values across API calls and resolve dependencies at execution time.
+### Modules
+
+All under `src/envfactory/`.
+
+| Module | Contents |
+|---|---|
+| `schema_ingestion` | `SchemaIngester`, `NormalizedSpec`, `EndpointDef`, `ParamDef` |
+| `dependency_inference` | `DependencyInferrer` |
+| `environment_verifier` | `EnvironmentVerifier`, `VerifiedDAG` |
+| `session_state` | `SessionState` (`store`, `get`, `has`, `resolve_params`, `all_values`), `UnresolvableParameterError` |
+| `trajectory_sampler` | `TrajectorySampler`, `ExecutionTrace`, `ExecutionStep` |
+| `sandbox_server` | `SandboxServer` (`start()` returns the base URL, `stop()`): a Flask app run in a thread on `127.0.0.1` |
+
+### Session state
 
 ```python
 from envfactory.session_state import SessionState
 
 state = SessionState()
-state.store("create_user", "user_id", "user_123")
-user_id = state.get("create_user", "user_id")
-resolved = state.resolve_params(endpoint, dag)
+state.store("createProject", "id", "abc123")
+state.get("createProject", "id")                  # "abc123"
+# state.resolve_params(endpoint, dag) fills an endpoint's path and query
+# parameters from confirmed edges, and raises UnresolvableParameterError
+# if a required one cannot be found.
 ```
 
-### Sandbox Environment
-Run a Flask-based server for safe trajectory replay and agent interaction.
+## Documentation and paper
 
-```python
-from envfactory.sandbox_server import SandboxServer
+- [Documentation site](https://automate-capture.github.io/envfactory/)
+- The repository's own write-up, "EnvFactory: Scaling Tool-Use Agents via Executable Environments Synthesis and Robust RL" (Young, 2026), is in [`paper/`](paper/) as [LaTeX source](paper/main.tex) and [PDF](paper/EnvFactory-Young2026.pdf). The repository does not name an earlier paper that this code implements.
+- The figure is rebuilt by `docs/assets/figures/src/figures.py`.
 
-server = SandboxServer()
-base_url = server.start()
-server.create_task(project_id="proj_1")
-server.stop()
-```
+## Licence
 
-## Architecture
-
-EnvFactory connects five core modules:
-
-- **schema_ingestion**: Loads and normalizes OpenAPI specs into internal endpoint definitions
-- **dependency_inference**: Builds a directed acyclic graph (DAG) of parameter dependencies
-- **environment_verifier**: Validates the DAG and confirms executable paths
-- **session_state**: Manages stateful parameter resolution during trajectory execution
-- **trajectory_sampler**: Synthesizes realistic request sequences respecting dependencies
-- **sandbox_server**: Provides a Flask API for trajectory replay and agent training
-
-The pipeline flows: `OpenAPI YAML → Normalized Schema → Dependency Graph → Verified DAG → Trajectory Sample`.
-
-## API Reference
-
-### DependencyInferrer
-```python
-def infer(self, endpoints: list[EndpointDef]) -> nx.DiGraph
-```
-Analyzes endpoint signatures and returns a directed graph of parameter dependencies.
-
-### EnvironmentVerifier
-```python
-def verify(self, spec: NormalizedSpec) -> VerifiedDAG
-def confirmed_edges(self) -> list[tuple[str, str]]
-def unconfirmed_edges(self) -> list[tuple[str, str]]
-```
-Validates schema executability and reports resolved vs. unresolved dependencies.
-
-### SessionState
-```python
-def store(self, endpoint_id: str, field_name: str, value: Any) -> None
-def get(self, endpoint_id: str, field_name: str) -> Any
-def resolve_params(self, endpoint: EndpointDef, dag: nx.DiGraph) -> dict[str, Any]
-```
-Tracks parameter values and resolves dependencies for endpoint execution.
-
-### TrajectorySampler
-```python
-def depth(self) -> int
-def sample(self) -> list[EndpointCall]
-```
-Generates request trajectories constrained by the verified dependency DAG.
-
-### SandboxServer
-```python
-def start(self) -> str
-def stop(self) -> None
-def create_task(project_id: str)
-def list_tasks(project_id: str)
-```
-Flask-based sandbox for safe trajectory replay and agent interaction.
-
-## Research Background
-
-EnvFactory was developed to address the infrastructure gap in agentic AI training. Traditional approaches require manual environment construction or replay-based simulation. This package implements automated dependency inference and trajectory synthesis inspired by work on compositional task learning and stateful API interaction.
-
-The core insight: by treating APIs as dependency graphs, we can synthesize realistic multi-step scenarios without hand-crafted test cases, enabling scalable training of tool-use agents.
-
-## Testing
-
-Run the test suite:
-
-```bash
-pytest tests/ -v
-```
-
-The package includes 283 tests covering dependency inference, environment verification, trajectory synthesis, and sandbox operations.
-
-## Contributing
-
-Contributions are welcome! Please open issues and pull requests on [GitHub](https://github.com/Automate-Capture/envfactory).
-
-## Citation
+[MIT](LICENSE) © Andrew Young / Automate Capture Research
 
 ```bibtex
-@software{envfactory2024,
-  title={EnvFactory: Synthetic Environments for Tool-Use Agent Training},
-  author={Young, Andrew},
-  organization={Automate Capture Research},
-  year={2024},
-  url={https://github.com/Automate-Capture/envfactory}
+@software{envfactory,
+  title  = {EnvFactory: Synthetic Environments for Tool-Use Agent Training},
+  author = {Young, Andrew},
+  year   = {2026},
+  url    = {https://github.com/Automate-Capture/envfactory}
 }
 ```
 
-## License
-
-MIT License. See [LICENSE](https://github.com/Automate-Capture/envfactory/blob/master/LICENSE) for details.
+This is an experimental implementation produced by an autonomous research pipeline. Published code alone does not establish independent reproduction or production readiness.
