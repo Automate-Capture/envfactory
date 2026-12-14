@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Synthetic environments for training robust tool-use agents via trajectory synthesis">
+        <meta name="description" content="Infers dependencies between API calls from an OpenAPI file, checks them against a local test server, and samples call sequences">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#envfactory-quick-start-guide" class="md-skip">
+        <a href="#quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -566,10 +566,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#verify-dependencies-and-sample-call-sequences" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Verify dependencies and sample call sequences
       
     </span>
   </a>
@@ -577,10 +577,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#session-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Session state
       
     </span>
   </a>
@@ -588,110 +588,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-start-examples" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Start Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Quick Start Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-load-and-verify-an-api-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Load and Verify an API Schema
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-track-session-state-during-api-calls" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Track Session State During API Calls
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-run-sandbox-server-and-sample-trajectories" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Run Sandbox Server and Sample Trajectories
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#common-workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Common Workflows
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Common Workflows">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#workflow-end-to-end-environment-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Workflow: End-to-End Environment Setup
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#error-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Error Handling
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#key-classes-and-functions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Classes and Functions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next Steps
+        Limits
       
     </span>
   </a>
@@ -849,10 +749,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#verify-dependencies-and-sample-call-sequences" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Verify dependencies and sample call sequences
       
     </span>
   </a>
@@ -860,10 +760,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#session-state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Session state
       
     </span>
   </a>
@@ -871,110 +771,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-start-examples" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Start Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Quick Start Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-load-and-verify-an-api-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Load and Verify an API Schema
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-track-session-state-during-api-calls" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Track Session State During API Calls
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-run-sandbox-server-and-sample-trajectories" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Run Sandbox Server and Sample Trajectories
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#common-workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Common Workflows
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Common Workflows">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#workflow-end-to-end-environment-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Workflow: End-to-End Environment Setup
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#error-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Error Handling
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#key-classes-and-functions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Classes and Functions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next Steps
+        Limits
       
     </span>
   </a>
@@ -1001,191 +801,46 @@
   
 
 
-<h1 id="envfactory-quick-start-guide">EnvFactory Quick Start Guide<a class="headerlink" href="#envfactory-quick-start-guide" title="Permanent link">&para;</a></h1>
-<p>EnvFactory is a Python package for building stateful API environment verifiers and generating calibrated trajectories for training agentic systems on tool-use tasks.</p>
-<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>envfactory
+<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>This page follows the test in <code>tests/test_envfactory.py</code> and uses the example API in <code>tests/fixtures/task_api.yaml</code> (create a project; create, list, get and delete tasks). Run it from the repository root after <a href="../installation/">installing</a>.</p>
+<h2 id="verify-dependencies-and-sample-call-sequences">Verify dependencies and sample call sequences<a class="headerlink" href="#verify-dependencies-and-sample-call-sequences" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span><span class="p">,</span> <span class="n">TrajectorySynthesizer</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.sandbox_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">SandboxServer</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngester</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">SchemaIngester</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tests/fixtures/task_api.yaml"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># verify() starts its own sandbox, calls each endpoint, and stops it again.</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">dag</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">confirmed_edges</span><span class="p">)</span>      <span class="c1"># list of (producer, consumer) operation ids</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Sampling replays calls against a running server.</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">sandbox</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">base_url</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">sampler</span> <span class="o">=</span> <span class="n">TrajectorySynthesizer</span><span class="p">(</span><span class="n">base_url</span><span class="p">)</span>   <span class="c1"># the class is TrajectorySampler</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">traces</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_trajectories</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">:</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">trace</span><span class="o">.</span><span class="n">depth</span><span class="p">,</span> <span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">endpoint_id</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">])</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">sandbox</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
 </code></pre></div>
-<p>Or install from source:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>&lt;repository&gt;
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>envfactory
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<p>The first line printed is the list of confirmed dependencies. For the example file it is:</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[('createProject', 'listTasks'), ('createProject', 'createTask'), ('listTasks', 'getTask'), ('listTasks', 'deleteTask')]
 </code></pre></div>
-<h2 id="core-concepts">Core Concepts<a class="headerlink" href="#core-concepts" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Schema Ingestion</strong>: Load and normalize OpenAPI specifications</li>
-<li><strong>Dependency Inference</strong>: Automatically detect parameter dependencies between endpoints</li>
-<li><strong>Environment Verification</strong>: Validate API interactions and resolve stateful parameters</li>
-<li><strong>Trajectory Sampling</strong>: Generate realistic sequences of API calls for training</li>
-</ul>
-<h2 id="quick-start-examples">Quick Start Examples<a class="headerlink" href="#quick-start-examples" title="Permanent link">&para;</a></h2>
-<h3 id="example-1-load-and-verify-an-api-schema">Example 1: Load and Verify an API Schema<a class="headerlink" href="#example-1-load-and-verify-an-api-schema" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.environment_verifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.dependency_inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">DependencyInference</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Load API specification</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;https://api.example.com/openapi.json&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Infer parameter dependencies</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">inferencer</span> <span class="o">=</span> <span class="n">DependencyInference</span><span class="p">()</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">dependency_graph</span> <span class="o">=</span> <span class="n">inferencer</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># Verify the environment</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">verifier</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">verified_dag</span> <span class="o">=</span> <span class="n">verifier</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Check verification results</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Confirmed edges:&quot;</span><span class="p">,</span> <span class="n">verifier</span><span class="o">.</span><span class="n">confirmed_edges</span><span class="p">())</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unconfirmed edges:&quot;</span><span class="p">,</span> <span class="n">verifier</span><span class="o">.</span><span class="n">unconfirmed_edges</span><span class="p">())</span>
+<p>Then one line per trace gives its length and the endpoint names in order, for example <code>2 ['createProject', 'createTask']</code>. The traces are random, so they differ between runs. The Flask sandbox also logs each request it receives to the console.</p>
+<h2 id="session-state">Session state<a class="headerlink" href="#session-state" title="Permanent link">&para;</a></h2>
+<p><code>SessionState</code> stores values taken from responses, keyed by endpoint and field:</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionState</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">state</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">state</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">"createProject"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="s2">"abc123"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"createProject"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>      <span class="c1"># "abc123"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">state</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"createProject"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>      <span class="c1"># True</span>
 </code></pre></div>
-<h3 id="example-2-track-session-state-during-api-calls">Example 2: Track Session State During API Calls<a class="headerlink" href="#example-2-track-session-state-during-api-calls" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionState</span><span class="p">,</span> <span class="n">UnresolvableParameterError</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Load specification and setup</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;path/to/openapi.yaml&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># Initialize session state tracker</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">session</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># Store values from API responses</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">session</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">&quot;create_user&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="mi">12345</span><span class="p">)</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">session</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">&quot;create_user&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;user@example.com&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># Retrieve stored values</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">user_id</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;create_user&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">has_email</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">&quot;create_user&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="c1"># Resolve endpoint parameters using stored state and dependency graph</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="n">endpoint</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># Your target endpoint</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="n">dag</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>  <span class="c1"># Your dependency graph</span>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">resolved_params</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">resolve_params</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">dag</span><span class="p">)</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Resolved parameters:&quot;</span><span class="p">,</span> <span class="n">resolved_params</span><span class="p">)</span>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="k">except</span> <span class="n">UnresolvableParameterError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cannot resolve parameters: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="c1"># View all stored values</span>
-<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="n">all_state</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">all_values</span><span class="p">()</span>
-<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Full session state:&quot;</span><span class="p">,</span> <span class="n">all_state</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="example-3-run-sandbox-server-and-sample-trajectories">Example 3: Run Sandbox Server and Sample Trajectories<a class="headerlink" href="#example-3-run-sandbox-server-and-sample-trajectories" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.sandbox_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">SandboxServer</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.trajectory_sampler</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrajectorySampler</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Initialize and start sandbox server</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">sandbox</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">base_url</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sandbox running at: </span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Create a project and task</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">task_id</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># List and retrieve tasks</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">tasks</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">list_tasks</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">task_info</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">get_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1"># Sample trajectories for training</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="n">sampler</span> <span class="o">=</span> <span class="n">TrajectorySampler</span><span class="p">()</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">trajectory_depth</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">depth</span><span class="p">()</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="c1"># Generate a sample trajectory</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">trajectory</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">endpoint_graph</span><span class="o">=</span><span class="n">dag</span><span class="p">,</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="n">session_state</span><span class="o">=</span><span class="n">session</span><span class="p">,</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="n">max_depth</span><span class="o">=</span><span class="n">trajectory_depth</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="p">)</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="c1"># Clean up</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="n">sandbox</span><span class="o">.</span><span class="n">delete_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="n">sandbox</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
-</code></pre></div>
-<h2 id="common-workflows">Common Workflows<a class="headerlink" href="#common-workflows" title="Permanent link">&para;</a></h2>
-<h3 id="workflow-end-to-end-environment-setup">Workflow: End-to-End Environment Setup<a class="headerlink" href="#workflow-end-to-end-environment-setup" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.dependency_inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">DependencyInference</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.environment_verifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionState</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># 1. Load API schema</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;my_api_spec.json&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># 2. Infer dependencies</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">inferencer</span> <span class="o">=</span> <span class="n">DependencyInference</span><span class="p">()</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">graph</span> <span class="o">=</span> <span class="n">inferencer</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="c1"># 3. Verify environment</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">verifier</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">verified</span> <span class="o">=</span> <span class="n">verifier</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="c1"># 4. Initialize session for stateful interactions</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="n">session</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✓ Environment ready for trajectory generation&quot;</span><span class="p">)</span>
-</code></pre></div>
-<h2 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnresolvableParameterError</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">session</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="c1"># Attempt to resolve parameters</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">params</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">resolve_params</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">dag</span><span class="p">)</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">except</span> <span class="n">UnresolvableParameterError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="c1"># Handle missing dependencies</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Parameter resolution failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="c1"># Manually populate required state</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="n">session</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">&quot;endpoint_id&quot;</span><span class="p">,</span> <span class="s2">&quot;required_field&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-</code></pre></div>
-<h2 id="key-classes-and-functions">Key Classes and Functions<a class="headerlink" href="#key-classes-and-functions" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Key Items</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>schema_ingestion</code></td>
-<td><code>SchemaIngestion.load()</code> - Load OpenAPI specs</td>
-</tr>
-<tr>
-<td><code>dependency_inference</code></td>
-<td><code>DependencyInference.infer()</code> - Build dependency graphs</td>
-</tr>
-<tr>
-<td><code>environment_verifier</code></td>
-<td><code>EnvironmentVerifier.verify()</code>, <code>.confirmed_edges()</code>, <code>.unconfirmed_edges()</code></td>
-</tr>
-<tr>
-<td><code>session_state</code></td>
-<td><code>SessionState.store()</code>, <code>.get()</code>, <code>.resolve_params()</code>, <code>UnresolvableParameterError</code></td>
-</tr>
-<tr>
-<td><code>sandbox_server</code></td>
-<td><code>SandboxServer.start()</code>, <code>.stop()</code>, <code>.create_project()</code>, <code>.create_task()</code></td>
-</tr>
-<tr>
-<td><code>trajectory_sampler</code></td>
-<td><code>TrajectorySampler.sample()</code>, <code>.depth()</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Review the test suite in <code>tests/</code> for additional usage patterns</li>
-<li>Consult module docstrings for detailed parameter descriptions</li>
-<li>Configure sandbox server endpoints for your API environment</li>
-<li>Tune trajectory sampling parameters for your training dataset</li>
-</ul>
+<p><code>state.resolve_params(endpoint, dag)</code> fills an endpoint's path and query parameters from the edges of a graph and raises <code>UnresolvableParameterError</code> if a required one cannot be found.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>The sandbox is a fixed task-management API and does not follow your specification, so only an API with the same routes can have its dependencies confirmed. See the <a href="../../#a-limit-to-know-about">home page</a>.</p>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Synthetic environments for training robust tool-use agents via trajectory synthesis">
+        <meta name="description" content="Infers dependencies between API calls from an OpenAPI file, checks them against a local test server, and samples call sequences">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background" class="md-skip">
+        <a href="#research-notes" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-problem-training-robust-tool-use-agents-at-scale" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem: Training Robust Tool-Use Agents at Scale
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-repository-does-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this repository does about it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-in-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not in the code
       
     </span>
   </a>
@@ -664,129 +697,7 @@
   <a href="#related-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Work
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Related Work">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#agent-training-and-in-context-learning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Agent Training and In-Context Learning
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#executable-environment-simulation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Executable Environment Simulation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#trajectory-synthesis-and-data-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Trajectory Synthesis and Data Generation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#api-specification-and-formal-verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        API Specification and Formal Verification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-envfactory-advances-the-field" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How EnvFactory Advances the Field
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How EnvFactory Advances the Field">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-specification-driven-synthesis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Specification-Driven Synthesis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-robust-trajectory-calibration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Robust Trajectory Calibration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-scalability-through-stateless-decoupling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Scalability Through Stateless Decoupling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-integration-with-existing-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Integration with Existing Tools
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        Related work
       
     </span>
   </a>
@@ -855,10 +766,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-problem-training-robust-tool-use-agents-at-scale" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem: Training Robust Tool-Use Agents at Scale
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-repository-does-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this repository does about it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-in-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not in the code
       
     </span>
   </a>
@@ -869,129 +813,7 @@
   <a href="#related-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Work
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Related Work">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#agent-training-and-in-context-learning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Agent Training and In-Context Learning
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#executable-environment-simulation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Executable Environment Simulation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#trajectory-synthesis-and-data-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Trajectory Synthesis and Data Generation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#api-specification-and-formal-verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        API Specification and Formal Verification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-envfactory-advances-the-field" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How EnvFactory Advances the Field
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How EnvFactory Advances the Field">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-specification-driven-synthesis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Specification-Driven Synthesis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-robust-trajectory-calibration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Robust Trajectory Calibration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-scalability-through-stateless-decoupling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Scalability Through Stateless Decoupling
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-integration-with-existing-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Integration with Existing Tools
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        Related work
       
     </span>
   </a>
@@ -1018,90 +840,18 @@
   
 
 
-<h1 id="research-background">Research Background<a class="headerlink" href="#research-background" title="Permanent link">&para;</a></h1>
-<h2 id="the-problem-training-robust-tool-use-agents-at-scale">The Problem: Training Robust Tool-Use Agents at Scale<a class="headerlink" href="#the-problem-training-robust-tool-use-agents-at-scale" title="Permanent link">&para;</a></h2>
-<p>Recent advances in large language models (LLMs) have demonstrated remarkable capabilities in instruction following and reasoning. However, deploying these models as autonomous agents that reliably interact with external tools—APIs, databases, file systems, and software interfaces—remains a critical challenge. The core difficulties are:</p>
-<ol>
-<li>
-<p><strong>Specification Gap</strong>: Real-world APIs are complex, stateful, and often poorly documented. Agents must learn not just <em>how</em> to call tools, but <em>when</em> they can be called, what preconditions must hold, and how to recover from failures.</p>
-</li>
-<li>
-<p><strong>Trajectory Quality</strong>: Existing agent training datasets (webshop interactions, tool-use benchmarks) are either hand-crafted at small scale or generated with insufficient fidelity to real API semantics. This leads to agents that memorize patterns but fail to generalize to novel tool configurations.</p>
-</li>
-<li>
-<p><strong>Verification Bottleneck</strong>: There is no systematic way to validate whether a synthetic trajectory (agent action sequence) is actually executable against a real or simulated API. Most work assumes ground-truth oracle feedback, which is infeasible for diverse, evolving tool ecosystems.</p>
-</li>
-<li>
-<p><strong>Reproducibility and Calibration</strong>: Training robust agents requires calibrated, reproducible environments. Current approaches either use brittle hand-coded simulators or expensive live API interaction, making iteration slow and sample-inefficient.</p>
-</li>
-</ol>
-<p>EnvFactory addresses this gap by providing infrastructure to <em>automatically synthesize and verify stateful executable environments from API specifications</em>, enabling large-scale trajectory generation with formal correctness guarantees.</p>
-<h2 id="related-work">Related Work<a class="headerlink" href="#related-work" title="Permanent link">&para;</a></h2>
-<h3 id="agent-training-and-in-context-learning">Agent Training and In-Context Learning<a class="headerlink" href="#agent-training-and-in-context-learning" title="Permanent link">&para;</a></h3>
-<p>The foundational work on tool-use agents built on chain-of-thought prompting (Wei et al., 2022) and reinforcement learning from human feedback (Christiano et al., 2023). Subsequent work explored structured reasoning for tool selection and parameter binding:</p>
-<ul>
-<li><strong>ReAct</strong> (Yao et al., 2023) introduced interleaving reasoning and action to improve tool-use trajectories, but still relied on online interaction.</li>
-<li><strong>ToolFormer</strong> (Schick et al., 2023) fine-tuned language models to call tools, but required oracle-annotated training data.</li>
-<li><strong>Gorilla</strong> (Patil et al., 2023) trained specialized models on curated API call sequences, but did not address state management or constraint verification.</li>
-</ul>
-<p>These works assume access to ground-truth feedback about whether actions succeed or fail. EnvFactory automates and scales the generation of this feedback signal.</p>
-<h3 id="executable-environment-simulation">Executable Environment Simulation<a class="headerlink" href="#executable-environment-simulation" title="Permanent link">&para;</a></h3>
-<p>Prior work on simulating interactive environments for RL falls into several categories:</p>
-<ul>
-<li><strong>Hand-coded Simulators</strong> (e.g., TextWorld, ALFWorld) provide rich but inflexible environments. Extending them to new APIs requires manual engineering.</li>
-<li><strong>OpenAPI/Swagger Interpretation</strong> (Hao et al., 2023; Patil et al., 2023) parse API specifications to generate basic call graphs, but do not enforce stateful preconditions or handle API state evolution.</li>
-<li><strong>Schema-Guided Semantic Parsing</strong> (Iyer et al., 2019) extracts structured representations of tool calls from text, but without runtime verification.</li>
-</ul>
-<p>EnvFactory differs by treating API specifications as <em>executable contracts</em>: each endpoint is compiled into a verifiable constraint system with state tracking, enabling trajectory validation without manual oracle annotation.</p>
-<h3 id="trajectory-synthesis-and-data-generation">Trajectory Synthesis and Data Generation<a class="headerlink" href="#trajectory-synthesis-and-data-generation" title="Permanent link">&para;</a></h3>
-<p>Several recent efforts focus on generating synthetic training data for agents:</p>
-<ul>
-<li><strong>Generative Agent Simulation</strong> (Park et al., 2023) creates believable agent behaviors in constrained spaces but does not address deterministic API contracts.</li>
-<li><strong>Self-Play RL</strong> (Silver et al., 2017; Team et al., 2023) improves agent robustness but requires a well-defined reward function, which is difficult to specify for tool-use without executable verification.</li>
-<li><strong>Trajectory Stitching</strong> (Nakano et al., 2022) combines fragments of trajectories, but assumes fragments are valid in isolation—fails for stateful APIs.</li>
-</ul>
-<p>EnvFactory provides the missing piece: a systematic way to generate <em>valid</em>, <em>diverse</em>, <em>reproducible</em> trajectories by coupling specification-driven simulation with lightweight RL feedback.</p>
-<h3 id="api-specification-and-formal-verification">API Specification and Formal Verification<a class="headerlink" href="#api-specification-and-formal-verification" title="Permanent link">&para;</a></h3>
-<p>The formal methods and programming languages communities have extensive work on API contracts:</p>
-<ul>
-<li><strong>Design by Contract</strong> (Meyer, 1988) established precondition and postcondition reasoning. JSON Schema (Wright &amp; Andrews, 2020) operationalizes this for REST APIs.</li>
-<li><strong>Model-Based Testing</strong> (Utting &amp; Legeard, 2006) uses state machines to generate test sequences. SMT solvers (de Moura &amp; Bjørner, 2008) can verify constraint satisfaction.</li>
-</ul>
-<p>EnvFactory applies these techniques specifically to the agent training domain: it interprets OpenAPI specifications as state machines with constraints, generates trajectories that respect those constraints, and verifies executable correctness.</p>
-<h2 id="how-envfactory-advances-the-field">How EnvFactory Advances the Field<a class="headerlink" href="#how-envfactory-advances-the-field" title="Permanent link">&para;</a></h2>
-<h3 id="1-specification-driven-synthesis">1. Specification-Driven Synthesis<a class="headerlink" href="#1-specification-driven-synthesis" title="Permanent link">&para;</a></h3>
-<p>Rather than hand-coding simulators or relying on fragile oracle feedback, EnvFactory parses OpenAPI/YAML specifications into executable state machines. Each API endpoint becomes a verifiable transition with:
-- <strong>Input schema validation</strong> (JSONSchema)
-- <strong>Precondition checking</strong> (e.g., "resource must exist")
-- <strong>State mutation</strong> (e.g., "mark resource as deleted")
-- <strong>Output generation</strong> (realistic, reproducible fake data via Faker)</p>
-<p>This allows training on new APIs with zero additional engineering.</p>
-<h3 id="2-robust-trajectory-calibration">2. Robust Trajectory Calibration<a class="headerlink" href="#2-robust-trajectory-calibration" title="Permanent link">&para;</a></h3>
-<p>Trajectories are generated via a feedback loop:
-1. <strong>Sample</strong> candidate action sequences from an agent policy or random walk
-2. <strong>Simulate</strong> each sequence in the executable environment, tracking state
-3. <strong>Verify</strong> whether the sequence is valid (all preconditions met, no constraint violations)
-4. <strong>Reweight</strong> or filter trajectories based on validity, enabling RL objectives that optimize for both success <em>and</em> robustness</p>
-<p>This replaces ad-hoc oracle annotation with systematic, reproducible verification.</p>
-<h3 id="3-scalability-through-stateless-decoupling">3. Scalability Through Stateless Decoupling<a class="headerlink" href="#3-scalability-through-stateless-decoupling" title="Permanent link">&para;</a></h3>
-<p>Most API simulators maintain a single shared global state, limiting parallelism. EnvFactory uses <strong>immutable environment snapshots</strong>: each trajectory is evaluated in an isolated state context, enabling:
-- Parallel environment rollouts
-- Efficient batch trajectory generation
-- Deterministic reproducibility (same seed → same trajectory)</p>
-<h3 id="4-integration-with-existing-tools">4. Integration with Existing Tools<a class="headerlink" href="#4-integration-with-existing-tools" title="Permanent link">&para;</a></h3>
-<p>Rather than reinventing the agent training pipeline, EnvFactory is designed as a composable building block:
-- <strong>Specification Input</strong>: OpenAPI 3.0 YAML/JSON
-- <strong>Environment Output</strong>: Gym-compatible step interface (observation, reward, done, info)
-- <strong>Trajectory Format</strong>: Standard JSON compatible with HuggingFace Datasets, LangChain, and custom RL frameworks</p>
-<p>This allows seamless integration with existing agent training stacks.</p>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
-<p>Christiano, P., Shlegeris, B., &amp; Amodei, D. (2023). Reinforcement learning from human feedback. <em>arXiv preprint arXiv:1909.08383</em>.</p>
-<p>de Moura, L., &amp; Bjørner, N. (2008). Z3: An efficient SMT solver. In <em>International conference on tools and algorithms for the construction and analysis of systems</em> (pp. 337-340). Springer, Berlin, Heidelberg.</p>
-<p>Hao, S., Tan, T., Bansal, G., Zhang, T., Rohrbach, M., &amp; Sun, Y. (2023). ToolLLM: Facilitating large language models to master 16000+ real-world APIs. <em>arXiv preprint arXiv:2307.16789</em>.</p>
-<p>Iyer, S., Konstas, I., Cheung, A., &amp; Zettlemoyer, L. (2019). Learning a neural semantic parser from user feedback. <em>arXiv preprint arXiv:1906.04284</em>.</p>
-<p>Meyer, B. (1988). Object-oriented software construction. <em>Prentice Hall</em>.</p>
-<p>Nakano, R., Hilton, J., Balaji, S., Wu, J., Ouyang, L., Kim, C., ... &amp; Henighan, T. (2022). Webgpt: Browser-assisted question-answering with human feedback. <em>arXiv preprint arXiv:2112.09332</em>.</p>
-<p>Park, J. S., O'Brien, J., Cai, C. J., Morris, M. R., Liang, P., &amp; Bernstein, M. S. (2023). Generative agents: Interactive simulacra of human behavior. *arXiv pre</p>
+<h1 id="research-notes">Research Notes<a class="headerlink" href="#research-notes" title="Permanent link">&para;</a></h1>
+<h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h2>
+<p>A tool-using agent has to call an API in a valid order: some calls need a value that an earlier call returned, such as a project id before a task can be created. Training or testing such an agent needs call sequences that respect those orderings, and writing them by hand for each API is slow.</p>
+<h2 id="what-this-repository-does-about-it">What this repository does about it<a class="headerlink" href="#what-this-repository-does-about-it" title="Permanent link">&para;</a></h2>
+<p>EnvFactory guesses the orderings from an OpenAPI description, tries them against a local server, and samples call sequences along the ones that worked. See <a href="../architecture/">Architecture</a> for the steps.</p>
+<p>The guess is a name heuristic. It matches a path parameter (for example <code>task_id</code>) to a response field of another endpoint (for example <code>id</code> or <code>task_id</code>) by name similarity and type. The check is whether the dependent call returns a 2xx status on the sandbox server. Because that server is a fixed task-management API, the check is meaningful only for APIs with the same routes.</p>
+<h2 id="what-was-measured">What was measured<a class="headerlink" href="#what-was-measured" title="Permanent link">&para;</a></h2>
+<p>The repository has 19 tests in <code>tests/test_envfactory.py</code>. They run the pipeline on one five-endpoint example (<code>tests/fixtures/task_api.yaml</code>) and check that the endpoints are parsed, that creating a project feeds creating a task, that the sandbox server answers, and that sampled traces are produced. There is no measurement of dependency accuracy, trace diversity, or the effect of training an agent on the traces.</p>
+<h2 id="what-is-not-in-the-code">What is not in the code<a class="headerlink" href="#what-is-not-in-the-code" title="Permanent link">&para;</a></h2>
+<p>Earlier versions of these notes described features that the code does not have: formal correctness guarantees, calibration of trajectories, reinforcement-learning feedback, immutable environment snapshots, a Gym-style step interface, and export to dataset formats. None of these exists. The paper in <code>paper/</code> carries a dated correction note about its own claims.</p>
+<h2 id="related-work">Related work<a class="headerlink" href="#related-work" title="Permanent link">&para;</a></h2>
+<p>The repository does not implement a particular earlier paper. Work on the same problem includes Toolformer (Schick et al., 2023, arXiv:2302.04761), which trains a model to decide when to call tools; ReAct (Yao et al., 2022, arXiv:2210.03629), which interleaves reasoning with actions; Gorilla (Patil et al., 2023, arXiv:2305.15334), which trains a model on API calls; and ToolLLM (Qin et al., 2023, arXiv:2307.16789), which builds a large set of real API calls for training. These are cited as background; EnvFactory has not been compared with any of them.</p>
 
 
 

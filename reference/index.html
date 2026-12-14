@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Synthetic environments for training robust tool-use agents via trajectory synthesis">
+        <meta name="description" content="Infers dependencies between API calls from an OpenAPI file, checks them against a local test server, and samples call sequences">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#envfactory-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -623,22 +623,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorydependency_inferencepy" class="md-nav__link">
+  <a href="#schema_ingestion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/dependency_inference.py
+        schema_ingestion
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/dependency_inference.py">
+    <nav class="md-nav" aria-label="schema_ingestion">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#inferendpoints-listendpointdef-nxdigraph" class="md-nav__link">
+  <a href="#schemaingesterloadpath_or_url-str-normalizedspec" class="md-nav__link">
     <span class="md-ellipsis">
       
-        infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph
+        SchemaIngester.load(path_or_url: str) -&gt; NormalizedSpec
       
     </span>
   </a>
@@ -651,44 +651,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactoryenvironment_verifierpy" class="md-nav__link">
+  <a href="#dependency_inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/environment_verifier.py
+        dependency_inference
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/environment_verifier.py">
+    <nav class="md-nav" aria-label="dependency_inference">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#confirmed_edges-listtuplestr-str" class="md-nav__link">
+  <a href="#dependencyinferrerinferendpoints-listendpointdef-nxdigraph" class="md-nav__link">
     <span class="md-ellipsis">
       
-        confirmed_edges() -&gt; list[tuple[str, str]]
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#unconfirmed_edges-listtuplestr-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        unconfirmed_edges() -&gt; list[tuple[str, str]]
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#verifyspec-normalizedspec-verifieddag" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        verify(spec: NormalizedSpec) -&gt; VerifiedDAG
+        DependencyInferrer.infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph
       
     </span>
   </a>
@@ -701,22 +679,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorysandbox_serverpy" class="md-nav__link">
+  <a href="#environment_verifier" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/sandbox_server.py
+        environment_verifier
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/sandbox_server.py">
+    <nav class="md-nav" aria-label="environment_verifier">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#create_project" class="md-nav__link">
+  <a href="#environmentverifiersandbox-sandboxserver-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        create_project()
+        EnvironmentVerifier(sandbox: SandboxServer | None = None)
       
     </span>
   </a>
@@ -724,10 +702,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create_taskproject_id-str" class="md-nav__link">
+  <a href="#environmentverifierverifyspec-normalizedspec-verifieddag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        create_task(project_id: str)
+        EnvironmentVerifier.verify(spec: NormalizedSpec) -&gt; VerifiedDAG
       
     </span>
   </a>
@@ -735,54 +713,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#list_tasksproject_id-str" class="md-nav__link">
+  <a href="#verifieddag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list_tasks(project_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get_tasktask_id-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_task(task_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#delete_tasktask_id-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete_task(task_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#startself-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        start(self) -&gt; str
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stopself-none" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        stop(self) -&gt; None
+        VerifiedDAG
       
     </span>
   </a>
@@ -795,22 +729,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactoryschema_ingestionpy" class="md-nav__link">
+  <a href="#sandbox_server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/schema_ingestion.py
+        sandbox_server
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/schema_ingestion.py">
+    <nav class="md-nav" aria-label="sandbox_server">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#loadpath_or_url-str-normalizedspec" class="md-nav__link">
+  <a href="#sandboxserverhost127001-port0" class="md-nav__link">
     <span class="md-ellipsis">
       
-        load(path_or_url: str) -&gt; NormalizedSpec
+        SandboxServer(host="127.0.0.1", port=0)
       
     </span>
   </a>
@@ -823,22 +757,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorysession_statepy" class="md-nav__link">
+  <a href="#session_state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/session_state.py
+        session_state
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/session_state.py">
+    <nav class="md-nav" aria-label="session_state">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#unresolvableparametererror" class="md-nav__link">
+  <a href="#sessionstate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        UnresolvableParameterError
+        SessionState
       
     </span>
   </a>
@@ -846,10 +780,38 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#storeendpoint_id-str-field_name-str-value-any-none" class="md-nav__link">
+  <a href="#unresolvableparametererrorendpoint_id-param_name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        store(endpoint_id: str, field_name: str, value: Any) -&gt; None
+        UnresolvableParameterError(endpoint_id, param_name)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trajectory_sampler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trajectory_sampler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="trajectory_sampler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trajectorysamplerbase_url-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrajectorySampler(base_url: str)
       
     </span>
   </a>
@@ -857,10 +819,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#trajectorysamplersampledag-min_depth2-max_depth5-n_trajectories5-listexecutiontrace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        TrajectorySampler.sample(dag, min_depth=2, max_depth=5, n_trajectories=5) -&gt; list[ExecutionTrace]
       
     </span>
   </a>
@@ -961,22 +923,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorydependency_inferencepy" class="md-nav__link">
+  <a href="#schema_ingestion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/dependency_inference.py
+        schema_ingestion
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/dependency_inference.py">
+    <nav class="md-nav" aria-label="schema_ingestion">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#inferendpoints-listendpointdef-nxdigraph" class="md-nav__link">
+  <a href="#schemaingesterloadpath_or_url-str-normalizedspec" class="md-nav__link">
     <span class="md-ellipsis">
       
-        infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph
+        SchemaIngester.load(path_or_url: str) -&gt; NormalizedSpec
       
     </span>
   </a>
@@ -989,44 +951,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactoryenvironment_verifierpy" class="md-nav__link">
+  <a href="#dependency_inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/environment_verifier.py
+        dependency_inference
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/environment_verifier.py">
+    <nav class="md-nav" aria-label="dependency_inference">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#confirmed_edges-listtuplestr-str" class="md-nav__link">
+  <a href="#dependencyinferrerinferendpoints-listendpointdef-nxdigraph" class="md-nav__link">
     <span class="md-ellipsis">
       
-        confirmed_edges() -&gt; list[tuple[str, str]]
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#unconfirmed_edges-listtuplestr-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        unconfirmed_edges() -&gt; list[tuple[str, str]]
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#verifyspec-normalizedspec-verifieddag" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        verify(spec: NormalizedSpec) -&gt; VerifiedDAG
+        DependencyInferrer.infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph
       
     </span>
   </a>
@@ -1039,22 +979,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorysandbox_serverpy" class="md-nav__link">
+  <a href="#environment_verifier" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/sandbox_server.py
+        environment_verifier
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/sandbox_server.py">
+    <nav class="md-nav" aria-label="environment_verifier">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#create_project" class="md-nav__link">
+  <a href="#environmentverifiersandbox-sandboxserver-none-none" class="md-nav__link">
     <span class="md-ellipsis">
       
-        create_project()
+        EnvironmentVerifier(sandbox: SandboxServer | None = None)
       
     </span>
   </a>
@@ -1062,10 +1002,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create_taskproject_id-str" class="md-nav__link">
+  <a href="#environmentverifierverifyspec-normalizedspec-verifieddag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        create_task(project_id: str)
+        EnvironmentVerifier.verify(spec: NormalizedSpec) -&gt; VerifiedDAG
       
     </span>
   </a>
@@ -1073,54 +1013,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#list_tasksproject_id-str" class="md-nav__link">
+  <a href="#verifieddag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list_tasks(project_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get_tasktask_id-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_task(task_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#delete_tasktask_id-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete_task(task_id: str)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#startself-str" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        start(self) -&gt; str
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stopself-none" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        stop(self) -&gt; None
+        VerifiedDAG
       
     </span>
   </a>
@@ -1133,22 +1029,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactoryschema_ingestionpy" class="md-nav__link">
+  <a href="#sandbox_server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/schema_ingestion.py
+        sandbox_server
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/schema_ingestion.py">
+    <nav class="md-nav" aria-label="sandbox_server">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#loadpath_or_url-str-normalizedspec" class="md-nav__link">
+  <a href="#sandboxserverhost127001-port0" class="md-nav__link">
     <span class="md-ellipsis">
       
-        load(path_or_url: str) -&gt; NormalizedSpec
+        SandboxServer(host="127.0.0.1", port=0)
       
     </span>
   </a>
@@ -1161,22 +1057,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#srcenvfactorysession_statepy" class="md-nav__link">
+  <a href="#session_state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        src/envfactory/session_state.py
+        session_state
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="src/envfactory/session_state.py">
+    <nav class="md-nav" aria-label="session_state">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#unresolvableparametererror" class="md-nav__link">
+  <a href="#sessionstate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        UnresolvableParameterError
+        SessionState
       
     </span>
   </a>
@@ -1184,10 +1080,38 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#storeendpoint_id-str-field_name-str-value-any-none" class="md-nav__link">
+  <a href="#unresolvableparametererrorendpoint_id-param_name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        store(endpoint_id: str, field_name: str, value: Any) -&gt; None
+        UnresolvableParameterError(endpoint_id, param_name)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trajectory_sampler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trajectory_sampler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="trajectory_sampler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trajectorysamplerbase_url-str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrajectorySampler(base_url: str)
       
     </span>
   </a>
@@ -1195,10 +1119,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#trajectorysamplersampledag-min_depth2-max_depth5-n_trajectories5-listexecutiontrace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        
+        TrajectorySampler.sample(dag, min_depth=2, max_depth=5, n_trajectories=5) -&gt; list[ExecutionTrace]
       
     </span>
   </a>
@@ -1230,227 +1154,76 @@
   
 
 
-<h1 id="envfactory-api-reference">EnvFactory API Reference<a class="headerlink" href="#envfactory-api-reference" title="Permanent link">&para;</a></h1>
-<p>EnvFactory is a Python package for stateful API environment verification and calibrated trajectory synthesis. It enables systematic testing and validation of API workflows with dependency inference, state management, and trajectory sampling.</p>
-<hr />
-<h2 id="srcenvfactorydependency_inferencepy"><code>src/envfactory/dependency_inference.py</code><a class="headerlink" href="#srcenvfactorydependency_inferencepy" title="Permanent link">&para;</a></h2>
-<p>Module for inferring dependencies between API endpoints.</p>
-<h3 id="inferendpoints-listendpointdef-nxdigraph"><code>infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph</code><a class="headerlink" href="#inferendpoints-listendpointdef-nxdigraph" title="Permanent link">&para;</a></h3>
-<p>Analyzes a list of endpoint definitions and infers their dependencies, returning a directed graph where edges represent data flow between endpoints.</p>
-<p><strong>Parameters:</strong>
-- <code>endpoints</code> (list[EndpointDef]): List of endpoint definitions to analyze</p>
-<p><strong>Returns:</strong>
-- <code>nx.DiGraph</code>: A directed graph where nodes are endpoint IDs and edges indicate dependencies</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.dependency_inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">DependencyInference</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;api_schema.yaml&quot;</span><span class="p">)</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">inferrer</span> <span class="o">=</span> <span class="n">DependencyInference</span><span class="p">()</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">dependency_graph</span> <span class="o">=</span> <span class="n">inferrer</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Print dependency edges</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">dependency_graph</span><span class="o">.</span><span class="n">edges</span><span class="p">():</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="srcenvfactoryenvironment_verifierpy"><code>src/envfactory/environment_verifier.py</code><a class="headerlink" href="#srcenvfactoryenvironment_verifierpy" title="Permanent link">&para;</a></h2>
-<p>Module for verifying API environments and managing confirmed/unconfirmed dependencies.</p>
-<h3 id="confirmed_edges-listtuplestr-str"><code>confirmed_edges() -&gt; list[tuple[str, str]]</code><a class="headerlink" href="#confirmed_edges-listtuplestr-str" title="Permanent link">&para;</a></h3>
-<p>Returns a list of confirmed dependency edges that have been validated.</p>
-<p><strong>Returns:</strong>
-- <code>list[tuple[str, str]]</code>: List of tuples representing confirmed edges (source_endpoint, target_endpoint)</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.environment_verifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">verifier</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">confirmed</span> <span class="o">=</span> <span class="n">verifier</span><span class="o">.</span><span class="n">confirmed_edges</span><span class="p">()</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Confirmed edges: </span><span class="si">{</span><span class="n">confirmed</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="unconfirmed_edges-listtuplestr-str"><code>unconfirmed_edges() -&gt; list[tuple[str, str]]</code><a class="headerlink" href="#unconfirmed_edges-listtuplestr-str" title="Permanent link">&para;</a></h3>
-<p>Returns a list of unconfirmed dependency edges pending validation.</p>
-<p><strong>Returns:</strong>
-- <code>list[tuple[str, str]]</code>: List of tuples representing unconfirmed edges (source_endpoint, target_endpoint)</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">verifier</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">unconfirmed</span> <span class="o">=</span> <span class="n">verifier</span><span class="o">.</span><span class="n">unconfirmed_edges</span><span class="p">()</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unconfirmed edges: </span><span class="si">{</span><span class="n">unconfirmed</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="verifyspec-normalizedspec-verifieddag"><code>verify(spec: NormalizedSpec) -&gt; VerifiedDAG</code><a class="headerlink" href="#verifyspec-normalizedspec-verifieddag" title="Permanent link">&para;</a></h3>
-<p>Verifies a normalized API specification and returns a validated directed acyclic graph of dependencies.</p>
-<p><strong>Parameters:</strong>
-- <code>spec</code> (NormalizedSpec): A normalized API specification</p>
-<p><strong>Returns:</strong>
-- <code>VerifiedDAG</code>: A verified DAG containing confirmed endpoint dependencies</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.environment_verifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span>
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>All modules are under <code>src/envfactory/</code>. The names below are the ones the code defines. <code>EnvFactory</code> is another name for <code>EnvironmentVerifier</code>, and <code>TrajectorySynthesizer</code> is another name for <code>TrajectorySampler</code>; both aliases are exported from <code>envfactory</code>.</p>
+<h2 id="schema_ingestion"><code>schema_ingestion</code><a class="headerlink" href="#schema_ingestion" title="Permanent link">&para;</a></h2>
+<h3 id="schemaingesterloadpath_or_url-str-normalizedspec"><code>SchemaIngester.load(path_or_url: str) -&gt; NormalizedSpec</code><a class="headerlink" href="#schemaingesterloadpath_or_url-str-normalizedspec" title="Permanent link">&para;</a></h3>
+<p>Reads an OpenAPI 3 or Swagger 2 document from a file path or a URL (YAML or JSON) and returns a <code>NormalizedSpec</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngester</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">SchemaIngester</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tests/fixtures/task_api.yaml"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">))</span>                       <span class="c1"># 5</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">([</span><span class="n">ep</span><span class="o">.</span><span class="n">operation_id</span> <span class="k">for</span> <span class="n">ep</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">])</span>
+</code></pre></div>
+<p>Data classes: <code>NormalizedSpec(title, version, base_url, endpoints)</code>, <code>EndpointDef(method, path, operation_id, path_params, query_params, request_body_schema, response_schemas)</code>, <code>ParamDef(name, location, schema_type, required, schema)</code>.</p>
+<h2 id="dependency_inference"><code>dependency_inference</code><a class="headerlink" href="#dependency_inference" title="Permanent link">&para;</a></h2>
+<h3 id="dependencyinferrerinferendpoints-listendpointdef-nxdigraph"><code>DependencyInferrer.infer(endpoints: list[EndpointDef]) -&gt; nx.DiGraph</code><a class="headerlink" href="#dependencyinferrerinferendpoints-listendpointdef-nxdigraph" title="Permanent link">&para;</a></h3>
+<p>Returns a graph with one node per <code>operation_id</code>. Edges run from the endpoint that produces a value to the one that needs it and carry <code>param_name</code>, <code>source_field</code>, <code>score</code>, <code>confirmed</code> and <code>parameter_bindings</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.dependency_inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">DependencyInferrer</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngester</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">SchemaIngester</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tests/fixtures/task_api.yaml"</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">graph</span> <span class="o">=</span> <span class="n">DependencyInferrer</span><span class="p">()</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">for</span> <span class="n">producer</span><span class="p">,</span> <span class="n">consumer</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">producer</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">consumer</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"param_name"</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"score"</span><span class="p">])</span>
+</code></pre></div>
+<h2 id="environment_verifier"><code>environment_verifier</code><a class="headerlink" href="#environment_verifier" title="Permanent link">&para;</a></h2>
+<h3 id="environmentverifiersandbox-sandboxserver-none-none"><code>EnvironmentVerifier(sandbox: SandboxServer | None = None)</code><a class="headerlink" href="#environmentverifiersandbox-sandboxserver-none-none" title="Permanent link">&para;</a></h3>
+<h3 id="environmentverifierverifyspec-normalizedspec-verifieddag"><code>EnvironmentVerifier.verify(spec: NormalizedSpec) -&gt; VerifiedDAG</code><a class="headerlink" href="#environmentverifierverifyspec-normalizedspec-verifieddag" title="Permanent link">&para;</a></h3>
+<p>Infers the graph and checks it by calling the endpoints on a sandbox server. Without a <code>sandbox</code> argument it starts and stops its own.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnvironmentVerifier</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngester</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">SchemaIngester</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tests/fixtures/task_api.yaml"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">dag</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">confirmed_edges</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">unconfirmed_edges</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">failures</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="verifieddag"><code>VerifiedDAG</code><a class="headerlink" href="#verifieddag" title="Permanent link">&para;</a></h3>
+<p>A data class with <code>graph</code> (<code>nx.DiGraph</code>), <code>session_state</code> (<code>SessionState</code>), <code>failures</code> (list of dicts with <code>consumer</code>, <code>producer</code>, <code>param</code>, <code>status</code>), and two properties, <code>confirmed_edges</code> and <code>unconfirmed_edges</code>, each a list of <code>(producer, consumer)</code> pairs. They are properties, not methods: write <code>dag.confirmed_edges</code>, not <code>dag.confirmed_edges()</code>.</p>
+<h2 id="sandbox_server"><code>sandbox_server</code><a class="headerlink" href="#sandbox_server" title="Permanent link">&para;</a></h2>
+<h3 id="sandboxserverhost127001-port0"><code>SandboxServer(host="127.0.0.1", port=0)</code><a class="headerlink" href="#sandboxserverhost127001-port0" title="Permanent link">&para;</a></h3>
+<p><code>start() -&gt; str</code> starts a Flask server in a thread and returns its base URL (port 0 picks a free port). <code>stop() -&gt; None</code> shuts it down. The server has five fixed routes and no other methods: <code>POST /projects</code>, <code>POST /projects/&lt;project_id&gt;/tasks</code>, <code>GET /projects/&lt;project_id&gt;/tasks</code>, <code>GET /tasks/&lt;task_id&gt;</code> and <code>DELETE /tasks/&lt;task_id&gt;</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.sandbox_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">SandboxServer</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;api_schema.yaml&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">verifier</span> <span class="o">=</span> <span class="n">EnvironmentVerifier</span><span class="p">()</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">verified_dag</span> <span class="o">=</span> <span class="n">verifier</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Verified DAG: </span><span class="si">{</span><span class="n">verified_dag</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="srcenvfactorysandbox_serverpy"><code>src/envfactory/sandbox_server.py</code><a class="headerlink" href="#srcenvfactorysandbox_serverpy" title="Permanent link">&para;</a></h2>
-<p>Module for managing a sandbox server environment with projects and tasks.</p>
-<h3 id="create_project"><code>create_project()</code><a class="headerlink" href="#create_project" title="Permanent link">&para;</a></h3>
-<p>Creates a new project in the sandbox environment.</p>
-<p><strong>Returns:</strong>
-- <code>str</code>: Project ID of the newly created project</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.sandbox_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">SandboxServer</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">base</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">project</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/projects"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"demo"</span><span class="p">})</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">task</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/projects/</span><span class="si">{</span><span class="n">project</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">/tasks"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"t"</span><span class="p">})</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/tasks/</span><span class="si">{</span><span class="n">task</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">)</span>   <span class="c1"># 200</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">server</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="session_state"><code>session_state</code><a class="headerlink" href="#session_state" title="Permanent link">&para;</a></h2>
+<h3 id="sessionstate"><code>SessionState</code><a class="headerlink" href="#sessionstate" title="Permanent link">&para;</a></h3>
+<p><code>store(endpoint_id, field_name, value)</code>, <code>get(endpoint_id, field_name)</code> (returns <code>None</code> if absent), <code>has(endpoint_id, field_name)</code>, <code>all_values()</code> (a copy of the dictionary) and <code>resolve_params(endpoint, dag) -&gt; dict</code>.</p>
+<h3 id="unresolvableparametererrorendpoint_id-param_name"><code>UnresolvableParameterError(endpoint_id, param_name)</code><a class="headerlink" href="#unresolvableparametererrorendpoint_id-param_name" title="Permanent link">&para;</a></h3>
+<p>Raised by <code>resolve_params</code> when a required path parameter has no stored value on any incoming edge.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionState</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Created project: </span><span class="si">{</span><span class="n">project_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="create_taskproject_id-str"><code>create_task(project_id: str)</code><a class="headerlink" href="#create_taskproject_id-str" title="Permanent link">&para;</a></h3>
-<p>Creates a new task within a specified project.</p>
-<p><strong>Parameters:</strong>
-- <code>project_id</code> (str): ID of the project in which to create the task</p>
-<p><strong>Returns:</strong>
-- <code>str</code>: Task ID of the newly created task</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">task_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Created task: </span><span class="si">{</span><span class="n">task_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="list_tasksproject_id-str"><code>list_tasks(project_id: str)</code><a class="headerlink" href="#list_tasksproject_id-str" title="Permanent link">&para;</a></h3>
-<p>Lists all tasks in a specified project.</p>
-<p><strong>Parameters:</strong>
-- <code>project_id</code> (str): ID of the project</p>
-<p><strong>Returns:</strong>
-- <code>list[str]</code>: List of task IDs in the project</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">task_ids</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">list_tasks</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tasks in project: </span><span class="si">{</span><span class="n">task_ids</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="get_tasktask_id-str"><code>get_task(task_id: str)</code><a class="headerlink" href="#get_tasktask_id-str" title="Permanent link">&para;</a></h3>
-<p>Retrieves details of a specific task.</p>
-<p><strong>Parameters:</strong>
-- <code>task_id</code> (str): ID of the task to retrieve</p>
-<p><strong>Returns:</strong>
-- <code>dict</code>: Task details</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">task_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">task_details</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">get_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Task details: </span><span class="si">{</span><span class="n">task_details</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="delete_tasktask_id-str"><code>delete_task(task_id: str)</code><a class="headerlink" href="#delete_tasktask_id-str" title="Permanent link">&para;</a></h3>
-<p>Deletes a specific task.</p>
-<p><strong>Parameters:</strong>
-- <code>task_id</code> (str): ID of the task to delete</p>
-<p><strong>Returns:</strong>
-- <code>None</code></p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">project_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_project</span><span class="p">()</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">task_id</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">project_id</span><span class="p">)</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">server</span><span class="o">.</span><span class="n">delete_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Task </span><span class="si">{</span><span class="n">task_id</span><span class="si">}</span><span class="s2"> deleted&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="startself-str"><code>start(self) -&gt; str</code><a class="headerlink" href="#startself-str" title="Permanent link">&para;</a></h3>
-<p>Starts the sandbox server.</p>
-<p><strong>Returns:</strong>
-- <code>str</code>: URL/address of the running server</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">url</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Server started at: </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="stopself-none"><code>stop(self) -&gt; None</code><a class="headerlink" href="#stopself-none" title="Permanent link">&para;</a></h3>
-<p>Stops the sandbox server.</p>
-<p><strong>Returns:</strong>
-- <code>None</code></p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">server</span> <span class="o">=</span> <span class="n">SandboxServer</span><span class="p">()</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># ... do work ...</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">server</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Server stopped&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="srcenvfactoryschema_ingestionpy"><code>src/envfactory/schema_ingestion.py</code><a class="headerlink" href="#srcenvfactoryschema_ingestionpy" title="Permanent link">&para;</a></h2>
-<p>Module for loading and normalizing API schemas.</p>
-<h3 id="loadpath_or_url-str-normalizedspec"><code>load(path_or_url: str) -&gt; NormalizedSpec</code><a class="headerlink" href="#loadpath_or_url-str-normalizedspec" title="Permanent link">&para;</a></h3>
-<p>Loads an API schema from a file path or URL and returns a normalized specification.</p>
-<p><strong>Parameters:</strong>
-- <code>path_or_url</code> (str): File path (e.g., <code>"schema.yaml"</code>) or URL to the API schema</p>
-<p><strong>Returns:</strong>
-- <code>NormalizedSpec</code>: A normalized API specification object</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.schema_ingestion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaIngestion</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">ingester</span> <span class="o">=</span> <span class="n">SchemaIngestion</span><span class="p">()</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Load from file</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;openapi.yaml&quot;</span><span class="p">)</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loaded </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span><span class="si">}</span><span class="s2"> endpoints&quot;</span><span class="p">)</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c1"># Load from URL</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">spec</span> <span class="o">=</span> <span class="n">ingester</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;https://example.com/api/spec.json&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h2 id="srcenvfactorysession_statepy"><code>src/envfactory/session_state.py</code><a class="headerlink" href="#srcenvfactorysession_statepy" title="Permanent link">&para;</a></h2>
-<p>Module for managing session state across API calls and resolving parameters.</p>
-<h3 id="unresolvableparametererror"><code>UnresolvableParameterError</code><a class="headerlink" href="#unresolvableparametererror" title="Permanent link">&para;</a></h3>
-<p>Exception raised when a parameter cannot be resolved during execution.</p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnresolvableParameterError</span><span class="p">,</span> <span class="n">SessionState</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">state</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">params</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">resolve_params</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">dag</span><span class="p">)</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">except</span> <span class="n">UnresolvableParameterError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to resolve parameters: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="storeendpoint_id-str-field_name-str-value-any-none"><code>store(endpoint_id: str, field_name: str, value: Any) -&gt; None</code><a class="headerlink" href="#storeendpoint_id-str-field_name-str-value-any-none" title="Permanent link">&para;</a></h3>
-<p>Stores a value in the session state for an endpoint field.</p>
-<p><strong>Parameters:</strong>
-- <code>endpoint_id</code> (str): ID of the endpoint
-- <code>field_name</code> (str): Name of the field to store
-- <code>value</code> (Any): Value to store</p>
-<p><strong>Returns:</strong>
-- <code>None</code></p>
-<p><strong>Example:</strong>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionState</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">state</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">state</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">&quot;list_users&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="mi">12345</span><span class="p">)</span>
-</code></pre></div></p>
-<hr />
-<h3 id="_1"><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">state</span> <span class="o">=</span> <span class="n">SessionState</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">state</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="s2">"createProject"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="s2">"abc123"</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"createProject"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">))</span>      <span class="c1"># abc123</span>
+</code></pre></div>
+<h2 id="trajectory_sampler"><code>trajectory_sampler</code><a class="headerlink" href="#trajectory_sampler" title="Permanent link">&para;</a></h2>
+<h3 id="trajectorysamplerbase_url-str"><code>TrajectorySampler(base_url: str)</code><a class="headerlink" href="#trajectorysamplerbase_url-str" title="Permanent link">&para;</a></h3>
+<h3 id="trajectorysamplersampledag-min_depth2-max_depth5-n_trajectories5-listexecutiontrace"><code>TrajectorySampler.sample(dag, min_depth=2, max_depth=5, n_trajectories=5) -&gt; list[ExecutionTrace]</code><a class="headerlink" href="#trajectorysamplersampledag-min_depth2-max_depth5-n_trajectories5-listexecutiontrace" title="Permanent link">&para;</a></h3>
+<p>Random walks over <code>dag.graph</code>, calling each endpoint on the server at <code>base_url</code>. The server must be running and must serve the routes of the endpoints in the graph.</p>
+<p><code>ExecutionTrace</code> has <code>steps</code> (list of <code>ExecutionStep</code>), <code>success</code> (false if any step returned 400 or more) and the property <code>depth</code> (number of steps). <code>ExecutionStep</code> has <code>endpoint_id</code>, <code>method</code>, <code>path</code>, <code>resolved_url</code>, <code>request_body</code>, <code>status_code</code>, <code>response_data</code> and <code>resolved_params</code>.</p>
+<p>See the <a href="../getting-started/quick-start/">Quick Start</a> for a complete run.</p>
 
 
 

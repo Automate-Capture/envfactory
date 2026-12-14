@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Synthetic environments for training robust tool-use agents via trajectory synthesis">
+        <meta name="description" content="Infers dependencies between API calls from an OpenAPI file, checks them against a local test server, and samples call sequences">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#envfactory-architecture" class="md-skip">
+        <a href="#architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -596,44 +596,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        Modules
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-dependency-diagram" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Dependency Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#schema_ingestionpy" class="md-nav__link">
+  <a href="#schema_ingestion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        schema_ingestion.py
+        schema_ingestion
       
     </span>
   </a>
@@ -641,10 +619,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dependency_inferencepy" class="md-nav__link">
+  <a href="#dependency_inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dependency_inference.py
+        dependency_inference
       
     </span>
   </a>
@@ -652,10 +630,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#environment_verifierpy" class="md-nav__link">
+  <a href="#environment_verifier" class="md-nav__link">
     <span class="md-ellipsis">
       
-        environment_verifier.py
+        environment_verifier
       
     </span>
   </a>
@@ -663,10 +641,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sandbox_serverpy" class="md-nav__link">
+  <a href="#sandbox_server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sandbox_server.py
+        sandbox_server
       
     </span>
   </a>
@@ -674,10 +652,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session_statepy" class="md-nav__link">
+  <a href="#session_state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        session_state.py
+        session_state
       
     </span>
   </a>
@@ -685,21 +663,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#trajectory_samplerpy" class="md-nav__link">
+  <a href="#trajectory_sampler" class="md-nav__link">
     <span class="md-ellipsis">
       
-        trajectory_sampler.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __init__.py
+        trajectory_sampler
       
     </span>
   </a>
@@ -712,10 +679,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow" class="md-nav__link">
+  <a href="#what-the-code-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow
+        What the code does not do
       
     </span>
   </a>
@@ -838,44 +805,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        Modules
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-dependency-diagram" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Dependency Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#schema_ingestionpy" class="md-nav__link">
+  <a href="#schema_ingestion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        schema_ingestion.py
+        schema_ingestion
       
     </span>
   </a>
@@ -883,10 +828,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dependency_inferencepy" class="md-nav__link">
+  <a href="#dependency_inference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dependency_inference.py
+        dependency_inference
       
     </span>
   </a>
@@ -894,10 +839,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#environment_verifierpy" class="md-nav__link">
+  <a href="#environment_verifier" class="md-nav__link">
     <span class="md-ellipsis">
       
-        environment_verifier.py
+        environment_verifier
       
     </span>
   </a>
@@ -905,10 +850,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sandbox_serverpy" class="md-nav__link">
+  <a href="#sandbox_server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sandbox_server.py
+        sandbox_server
       
     </span>
   </a>
@@ -916,10 +861,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session_statepy" class="md-nav__link">
+  <a href="#session_state" class="md-nav__link">
     <span class="md-ellipsis">
       
-        session_state.py
+        session_state
       
     </span>
   </a>
@@ -927,21 +872,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#trajectory_samplerpy" class="md-nav__link">
+  <a href="#trajectory_sampler" class="md-nav__link">
     <span class="md-ellipsis">
       
-        trajectory_sampler.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __init__.py
+        trajectory_sampler
       
     </span>
   </a>
@@ -954,10 +888,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow" class="md-nav__link">
+  <a href="#what-the-code-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow
+        What the code does not do
       
     </span>
   </a>
@@ -984,113 +918,36 @@
   
 
 
-<h1 id="envfactory-architecture">EnvFactory Architecture<a class="headerlink" href="#envfactory-architecture" title="Permanent link">&para;</a></h1>
-<h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">&para;</a></h2>
-<p>EnvFactory is a Python package designed to enable stateful API environment verification and calibrated trajectory synthesis for training agentic systems on tool-use tasks. The system ingests OpenAPI specifications, infers dependency graphs between API endpoints, verifies those dependencies through sandbox execution, maintains session state across multi-step API interactions, and generates realistic training trajectories. By combining schema validation, dependency analysis, sandboxed execution, and trajectory sampling, EnvFactory provides a complete pipeline for building and testing complex multi-step API interaction scenarios.</p>
-<h2 id="module-dependency-diagram">Module Dependency Diagram<a class="headerlink" href="#module-dependency-diagram" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>graph TB
-    SchemaIngest["schema_ingestion.SchemaLoader&lt;br/&gt;load(path_or_url) → NormalizedSpec"]
-    DepInf["dependency_inference.DependencyInferencer&lt;br/&gt;infer(endpoints) → nx.DiGraph"]
-    SessionState["session_state.SessionStateManager&lt;br/&gt;store/get/resolve_params"]
-    EnvVerifier["environment_verifier.EnvironmentVerifier&lt;br/&gt;verify(spec) → VerifiedDAG"]
-    SandboxServer["sandbox_server.SandboxServer&lt;br/&gt;create_project/task&lt;br/&gt;start/stop"]
-    TrajSampler["trajectory_sampler.TrajectorySampler&lt;br/&gt;sample() → Trajectory&lt;br/&gt;depth() → int"]
-    InitModule["__init__.py&lt;br/&gt;Public API exports"]
-
-    SchemaIngest --&gt;|NormalizedSpec| DepInf
-    SchemaIngest --&gt;|NormalizedSpec| EnvVerifier
-    DepInf --&gt;|nx.DiGraph| EnvVerifier
-    EnvVerifier --&gt;|VerifiedDAG| TrajSampler
-    SessionState --&gt;|Parameter resolution| TrajSampler
-    SandboxServer --&gt;|Sandbox execution| EnvVerifier
-    SandboxServer --&gt;|Request/Response data| SessionState
-    TrajSampler --&gt;|Verified trajectories| InitModule
-    EnvVerifier --&gt;|VerifiedDAG| InitModule
-
-    style InitModule fill:#e1f5ff
-    style SchemaIngest fill:#f3e5f5
-    style DepInf fill:#f3e5f5
-    style EnvVerifier fill:#fff3e0
-    style SandboxServer fill:#e8f5e9
-    style SessionState fill:#fce4ec
-    style TrajSampler fill:#f1f8e9</code></pre>
-<h2 id="module-descriptions">Module Descriptions<a class="headerlink" href="#module-descriptions" title="Permanent link">&para;</a></h2>
-<h3 id="schema_ingestionpy"><code>schema_ingestion.py</code><a class="headerlink" href="#schema_ingestionpy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Entry point for specification loading and normalization.</p>
-<p>The <code>SchemaLoader</code> class handles ingestion of API specifications from files or URLs, transforming raw OpenAPI/schema documents into a normalized internal representation (<code>NormalizedSpec</code>). This module abstracts away format-specific parsing and provides a uniform interface for downstream modules to work with standardized endpoint definitions, parameter schemas, and response structures.</p>
-<p><strong>Key Methods:</strong>
-- <code>load(path_or_url: str) → NormalizedSpec</code>: Parse and normalize a specification</p>
-<h3 id="dependency_inferencepy"><code>dependency_inference.py</code><a class="headerlink" href="#dependency_inferencepy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Construct dependency graphs between API endpoints.</p>
-<p>The <code>DependencyInferencer</code> class analyzes endpoint definitions to determine which endpoints depend on data produced by other endpoints. It examines request parameters, response structures, and semantic relationships to build a directed acyclic graph (DAG) where edges represent data dependencies. This graph enables topological ordering and ensures endpoints are executed in valid sequences.</p>
-<p><strong>Key Methods:</strong>
-- <code>infer(endpoints: list[EndpointDef]) → nx.DiGraph</code>: Generate dependency graph from endpoint definitions</p>
-<h3 id="environment_verifierpy"><code>environment_verifier.py</code><a class="headerlink" href="#environment_verifierpy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Validate and confirm dependency edges through sandbox execution.</p>
-<p>The <code>EnvironmentVerifier</code> class tests hypothesized dependencies by executing API calls in a controlled sandbox environment. It distinguishes between confirmed edges (validated through actual execution) and unconfirmed edges (inferred but not yet tested). The <code>verify()</code> method produces a <code>VerifiedDAG</code> containing only endpoints and dependencies that have passed validation.</p>
-<p><strong>Key Methods:</strong>
-- <code>verify(spec: NormalizedSpec) → VerifiedDAG</code>: Execute verification and return validated dependency graph
-- <code>confirmed_edges() → list[tuple[str, str]]</code>: Retrieve validated dependencies
-- <code>unconfirmed_edges() → list[tuple[str, str]]</code>: Retrieve unvalidated dependencies</p>
-<h3 id="sandbox_serverpy"><code>sandbox_server.py</code><a class="headerlink" href="#sandbox_serverpy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Provide isolated execution environment for API testing and verification.</p>
-<p>The <code>SandboxServer</code> class manages a Flask-based sandbox that mimics real API behavior while isolating verification runs from production systems. It supports project and task management, allowing multiple verification runs to be organized hierarchically. The sandbox captures request/response data for state management and enables controlled, repeatable API execution.</p>
-<p><strong>Key Methods:</strong>
-- <code>start() → str</code>: Launch sandbox server, return base URL
-- <code>stop() → None</code>: Shut down sandbox server
-- <code>create_project() → str</code>: Create a new project container
-- <code>create_task(project_id: str) → str</code>: Create a task under a project
-- <code>list_tasks(project_id: str) → list</code>: List all tasks in a project
-- <code>get_task(task_id: str) → dict</code>: Retrieve task details
-- <code>delete_task(task_id: str) → None</code>: Remove a task</p>
-<h3 id="session_statepy"><code>session_state.py</code><a class="headerlink" href="#session_statepy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Maintain stateful context across multi-step API interactions.</p>
-<p>The <code>SessionStateManager</code> class tracks extracted parameter values and response data from executed API calls, enabling subsequent calls to reference earlier results. It handles parameter resolution by querying the dependency graph to determine which upstream endpoints must be called first, and raises <code>UnresolvableParameterError</code> when circular dependencies or missing data prevent resolution.</p>
-<p><strong>Key Methods:</strong>
-- <code>store(endpoint_id: str, field_name: str, value: Any) → None</code>: Cache extracted value
-- <code>get(endpoint_id: str, field_name: str) → Any</code>: Retrieve cached value
-- <code>has(endpoint_id: str, field_name: str) → bool</code>: Check value availability
-- <code>resolve_params(endpoint: EndpointDef, dag: nx.DiGraph) → dict[str, Any]</code>: Resolve all parameters for an endpoint from stored state
-- <code>all_values() → dict[tuple[str, str], Any]</code>: Export complete state snapshot</p>
-<h3 id="trajectory_samplerpy"><code>trajectory_sampler.py</code><a class="headerlink" href="#trajectory_samplerpy" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Generate realistic multi-step API interaction trajectories for training.</p>
-<p>The <code>TrajectorySampler</code> class synthesizes training trajectories by sampling sequences of API calls from the verified dependency graph. It respects dependencies, leverages session state for parameter resolution, and calibrates trajectory complexity (depth) based on the verified DAG structure. Sampled trajectories provide input-output pairs suitable for training agentic systems.</p>
-<p><strong>Key Methods:</strong>
-- <code>sample() → Trajectory</code>: Generate a single valid API interaction trajectory
-- <code>depth() → int</code>: Return the maximum depth (longest path) in the verified DAG</p>
-<h3 id="__init__py"><code>__init__.py</code><a class="headerlink" href="#__init__py" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> Public API surface and package initialization.</p>
-<p>Exports primary classes and functions for end-user consumption, providing a clean interface that hides internal complexity. Defines the package version and establishes which modules are part of the stable API.</p>
-<h2 id="data-flow">Data Flow<a class="headerlink" href="#data-flow" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>User Input (OpenAPI Spec)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    ↓
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>[schema_ingestion.load]
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ↓
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>NormalizedSpec
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├──→ [dependency_inference.infer] → nx.DiGraph
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    │
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └──→ [environment_verifier.verify]
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            ├── Uses: SandboxServer.start/create_project/create_task
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            ├── Executes: Test API calls via SandboxServer
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            ├── Extracts: Response data via SessionStateManager.store
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            └── Confirms: Edges → VerifiedDAG
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>VerifiedDAG + SessionStateManager
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    ↓
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>[trajectory_sampler.sample]
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    ├── Query: dag.topological_sort()
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    ├── Resolve: session_state.resolve_params(endpoint, dag)
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    ├── Execute: Via SandboxServer (or generate synthetic calls)
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    └── Output: Trajectory (sequence of {request, response} pairs)
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Trajectories → Training Data for Agentic Systems
-</code></pre></div>
-<p><strong>Key Integration Points:</strong></p>
-<ol>
-<li><strong>Schema → Dependencies</strong>: <code>schema_ingestion</code> output feeds into <code>dependency_inference</code> and <code>environment_verifier</code></li>
-<li><strong>Dependencies → Verification</strong>: Inferred graph structure guides <code>environment_verifier</code> test execution</li>
-<li><strong>Verification → Sampling</strong>: Verified DAG constra</li>
-</ol>
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>EnvFactory is five small modules in <code>src/envfactory/</code>. Data moves through them in one direction: an OpenAPI file becomes a list of endpoint definitions, then a graph of candidate dependencies, then the same graph with each edge marked confirmed or not, then traces.</p>
+<pre class="mermaid"><code>graph LR
+    A["SchemaIngester.load&lt;br/&gt;OpenAPI file or URL"] --&gt;|NormalizedSpec| B["DependencyInferrer.infer&lt;br/&gt;candidate graph"]
+    B --&gt;|nx.DiGraph| C["EnvironmentVerifier.verify&lt;br/&gt;calls the sandbox"]
+    S["SandboxServer&lt;br/&gt;fixed task API"] --- C
+    C --&gt;|VerifiedDAG| D["TrajectorySampler.sample&lt;br/&gt;random walks"]
+    S --- D
+    D --&gt; E["list of ExecutionTrace"]
+    ST["SessionState"] --- C
+    ST --- D</code></pre>
+<h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
+<h3 id="schema_ingestion"><code>schema_ingestion</code><a class="headerlink" href="#schema_ingestion" title="Permanent link">&para;</a></h3>
+<p><code>SchemaIngester.load(path_or_url)</code> reads an OpenAPI 3 or Swagger 2 document (YAML or JSON, from a file or a URL), resolves <code>$ref</code> references and returns a <code>NormalizedSpec</code> with a title, version, base URL and a list of <code>EndpointDef</code> objects. Each <code>EndpointDef</code> has the method, path, <code>operation_id</code>, path and query parameters (<code>ParamDef</code>), the request body schema and the response schemas by status code.</p>
+<h3 id="dependency_inference"><code>dependency_inference</code><a class="headerlink" href="#dependency_inference" title="Permanent link">&para;</a></h3>
+<p><code>DependencyInferrer.infer(endpoints)</code> returns a <code>networkx.DiGraph</code> with one node per endpoint. For each path parameter of an endpoint it looks through the fields of the 2xx responses of the other endpoints and picks the best match by name similarity and type. The match becomes an edge from the producer to the consumer, carrying <code>param_name</code>, <code>source_field</code>, <code>score</code> and <code>confirmed=False</code>. It also links <code>POST</code> endpoints to the <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code> endpoints under their path. The matching is a name heuristic: nothing checks that the two fields mean the same thing.</p>
+<h3 id="environment_verifier"><code>environment_verifier</code><a class="headerlink" href="#environment_verifier" title="Permanent link">&para;</a></h3>
+<p><code>EnvironmentVerifier.verify(spec)</code> infers the graph, starts a <code>SandboxServer</code> (unless one was passed to the constructor), and calls each endpoint in topological order with a fake request body made by <code>faker</code>. Responses are stored in a <code>SessionState</code>. When a consumer returns a 2xx status, the edges whose parameter it filled are marked <code>confirmed</code>. A 4xx or 5xx status is recorded in <code>failures</code> and retried once with a value of the same name from any other endpoint. The result is a <code>VerifiedDAG</code> with <code>graph</code>, <code>session_state</code>, <code>failures</code>, <code>confirmed_edges</code> and <code>unconfirmed_edges</code>.</p>
+<h3 id="sandbox_server"><code>sandbox_server</code><a class="headerlink" href="#sandbox_server" title="Permanent link">&para;</a></h3>
+<p><code>SandboxServer</code> runs a Flask app in a thread on <code>127.0.0.1</code>. <code>start()</code> returns the base URL and <code>stop()</code> shuts it down. The app is a fixed in-memory task-management API: <code>POST /projects</code>, <code>POST /projects/&lt;id&gt;/tasks</code>, <code>GET /projects/&lt;id&gt;/tasks</code>, <code>GET /tasks/&lt;id&gt;</code> and <code>DELETE /tasks/&lt;id&gt;</code>. It does not read the specification you give the verifier.</p>
+<h3 id="session_state"><code>session_state</code><a class="headerlink" href="#session_state" title="Permanent link">&para;</a></h3>
+<p><code>SessionState</code> is a dictionary keyed by (endpoint id, field name): <code>store</code>, <code>get</code>, <code>has</code>, <code>all_values</code>, and <code>resolve_params(endpoint, dag)</code>, which fills an endpoint's path and query parameters from the edges of the graph. It raises <code>UnresolvableParameterError</code> when a required parameter has no value. It holds values only; it does not roll anything back.</p>
+<h3 id="trajectory_sampler"><code>trajectory_sampler</code><a class="headerlink" href="#trajectory_sampler" title="Permanent link">&para;</a></h3>
+<p><code>TrajectorySampler(base_url).sample(dag, min_depth, max_depth, n_trajectories)</code> makes one random walk per trajectory. It starts at a node with no incoming edge, calls the endpoint against the server, and moves to a successor, preferring confirmed edges and weighting by the edge score. It returns a list of <code>ExecutionTrace</code>, each holding <code>ExecutionStep</code> records and a <code>success</code> flag that is false if any step returned a status of 400 or more.</p>
+<h2 id="what-the-code-does-not-do">What the code does not do<a class="headerlink" href="#what-the-code-does-not-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li>It does not generate a server from the specification.</li>
+<li>It does not train an agent, compute a reward, or provide a Gym-style interface.</li>
+<li>It does not calibrate the traces to any target distribution.</li>
+</ul>
 
 
 

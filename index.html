@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Synthetic environments for training robust tool-use agents via trajectory synthesis">
+        <meta name="description" content="Infers dependencies between API calls from an OpenAPI file, checks them against a local test server, and samples call sequences">
       
       
         <meta name="author" content="Andrew Young">
@@ -452,10 +452,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#hero-section" class="md-nav__link">
+  <a href="#the-idea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hero Section
+        The idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-limit-to-know-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A limit to know about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-not-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was not measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
       
     </span>
   </a>
@@ -720,10 +764,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#hero-section" class="md-nav__link">
+  <a href="#the-idea" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hero Section
+        The idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-limit-to-know-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A limit to know about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-not-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was not measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
       
     </span>
   </a>
@@ -751,98 +839,30 @@
 
 
 <h1 id="envfactory">EnvFactory<a class="headerlink" href="#envfactory" title="Permanent link">&para;</a></h1>
-<h2 id="hero-section">Hero Section<a class="headerlink" href="#hero-section" title="Permanent link">&para;</a></h2>
-<div align="center">
-<h1 id="envfactory_1">EnvFactory<a class="headerlink" href="#envfactory_1" title="Permanent link">&para;</a></h1>
-<h3 id="synthetic-environments-for-training-robust-tool-use-agents-via-trajectory-synthesis">Synthetic environments for training robust tool-use agents via trajectory synthesis<a class="headerlink" href="#synthetic-environments-for-training-robust-tool-use-agents-via-trajectory-synthesis" title="Permanent link">&para;</a></h3>
-<p>Build intelligent agents that master tool use through calibrated synthetic data generation and stateful API verification.</p>
-<p><a class="md-button md-button--primary" href="getting-started.md">Get Started</a>
-<a class="md-button" href="https://github.com">View on GitHub</a></p>
-</div>
-<hr />
-<h2 id="key-features">Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
-<div class="grid cards">
-<ul>
-<li>
-<p>:material-puzzle-outline: <strong>Stateful API Environments</strong></p>
-<p>Create realistic, interactive API environments with full state management. Verify agent interactions against specification constraints and catch errors before production deployment.</p>
-</li>
-<li>
-<p>:material-chart-line: <strong>Calibrated Trajectory Synthesis</strong></p>
-<p>Generate diverse, high-quality training trajectories with automatic calibration. Balance exploration coverage with task complexity to optimize agent learning efficiency.</p>
-</li>
-<li>
-<p>:material-tools: <strong>Tool-Use Agent Training</strong></p>
-<p>Purpose-built tooling for agentic systems that need to master complex multi-step tool interactions. Includes trajectory validation and performance metrics.</p>
-</li>
-<li>
-<p>:material-network: <strong>Network-Aware Simulation</strong></p>
-<p>Model real-world dependencies and service interactions. Built on NetworkX for flexible topology definition and graph-based environment composition.</p>
-</li>
-</ul>
-</div>
-<hr />
-<h2 id="quick-install">Quick Install<a class="headerlink" href="#quick-install" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>envfactory
+<p>EnvFactory reads an OpenAPI description of a web API, works out which calls depend on which, checks those dependencies by calling a local test server, and samples sequences of calls that an agent could be trained on.</p>
+<p><strong>Status:</strong> an experimental implementation, installed from source and not published to PyPI. It has a small test file (19 tests) that runs against one example API. It has not been tried on other API descriptions, and the repository records no results from training an agent.</p>
+<p><img alt="EnvFactory pipeline" src="assets/figures/pipeline-light.svg" /></p>
+<h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
+<p>An agent that uses tools has to call an API in the right order: a task cannot be created before the project that holds it, and the new task's id is needed to read it back. Training such an agent needs many call sequences, and writing them by hand does not scale.</p>
+<p>EnvFactory takes them from the API description:</p>
+<ol>
+<li><strong>Read.</strong> <code>SchemaIngester</code> parses an OpenAPI 3 or Swagger 2 file into endpoint definitions.</li>
+<li><strong>Infer.</strong> <code>DependencyInferrer</code> matches a path parameter of one call (such as <code>task_id</code>) to a response field of another call (such as <code>id</code>) by name similarity and type. Each match is a candidate dependency.</li>
+<li><strong>Verify.</strong> <code>EnvironmentVerifier</code> runs the calls against a sandbox server in dependency order. A dependency is marked <em>confirmed</em> when the dependent call returns a 2xx status.</li>
+<li><strong>Sample.</strong> <code>TrajectorySampler</code> does weighted random walks over the graph, preferring confirmed edges, and records each walk as a trace.</li>
+</ol>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/Automate-Capture/envfactory.git
 </code></pre></div>
-<hr />
-<h2 id="what-you-can-build">What You Can Build<a class="headerlink" href="#what-you-can-build" title="Permanent link">&para;</a></h2>
-<p>EnvFactory enables you to:</p>
+<p>Python 3.10 or later. See <a href="getting-started/installation/">Installation</a> and the <a href="getting-started/quick-start/">Quick Start</a>.</p>
+<h2 id="a-limit-to-know-about">A limit to know about<a class="headerlink" href="#a-limit-to-know-about" title="Permanent link">&para;</a></h2>
+<p>The sandbox server is a fixed in-memory task-management API with five routes under <code>/projects</code> and <code>/tasks</code>. It does not read your specification. When you verify a different API, its calls go to those same routes, so calls to any other path fail and their dependencies stay unconfirmed. Verifying an arbitrary API against a matching server is not implemented.</p>
+<h2 id="what-was-not-measured">What was not measured<a class="headerlink" href="#what-was-not-measured" title="Permanent link">&para;</a></h2>
+<p>The repository contains no measurement of how well inferred dependencies match the true ones, how varied the traces are, or whether an agent trained on them improves.</p>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Generate synthetic API interactions</strong> with calibrated difficulty and state complexity</li>
-<li><strong>Verify agent behavior</strong> against formal specifications before deployment</li>
-<li><strong>Create diverse training datasets</strong> for tool-use agents without manual annotation</li>
-<li><strong>Simulate realistic failure modes</strong> to train robust error-handling strategies</li>
-<li><strong>Benchmark agent performance</strong> across standardized environment scenarios</li>
-</ul>
-<hr />
-<h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
-<p>Ready to train your first agent? Head to our <a href="getting-started.md">Getting Started guide</a> to:</p>
-<ul>
-<li>Set up your environment</li>
-<li>Create your first synthetic API environment</li>
-<li>Generate training trajectories</li>
-<li>Train an agent on tool-use tasks</li>
-</ul>
-<p><a class="md-button md-button--primary" href="getting-started.md">Start Building →</a></p>
-<hr />
-<h2 id="core-components">Core Components<a class="headerlink" href="#core-components" title="Permanent link">&para;</a></h2>
-<p><strong>envfactory.core</strong>
-: Environment specification and stateful API simulation</p>
-<p><strong>envfactory.synthesis</strong>
-: Calibrated trajectory generation and synthesis algorithms</p>
-<p><strong>envfactory.agents</strong>
-: Training loops and agent interaction protocols</p>
-<p><strong>envfactory.validation</strong>
-: Specification verification and constraint checking</p>
-<hr />
-<h2 id="example-usage">Example Usage<a class="headerlink" href="#example-usage" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">envfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">Environment</span><span class="p">,</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">TrajectoryConfig</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Create a synthetic API environment</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="o">.</span><span class="n">from_spec</span><span class="p">(</span><span class="s2">&quot;payment_api.yaml&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Configure trajectory synthesis</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">config</span> <span class="o">=</span> <span class="n">TrajectoryConfig</span><span class="p">(</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">num_trajectories</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">complexity_range</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">error_injection_rate</span><span class="o">=</span><span class="mf">0.15</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Generate training data</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">trajectories</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">synthesize_trajectories</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1"># Train your agent</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="n">agent</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">trajectories</span><span class="p">)</span>
-</code></pre></div>
-<hr />
-<h2 id="community">Community<a class="headerlink" href="#community" title="Permanent link">&para;</a></h2>
-<p>Have questions? Ideas for improvements? Join our community:</p>
-<ul>
-<li>:material-github: <a href="https://github.com/envfactory/envfactory/issues">GitHub Issues</a></li>
-<li>:material-chat: <a href="https://github.com/envfactory/envfactory/discussions">Discussions</a></li>
-<li>:material-email: <a href="mailto:team@envfactory.dev">Email us</a></li>
+<li><a href="https://github.com/Automate-Capture/envfactory">Source on GitHub</a></li>
+<li><a href="architecture/">Architecture</a>, <a href="reference/">API reference</a>, <a href="research/">Research notes</a></li>
 </ul>
 
 
