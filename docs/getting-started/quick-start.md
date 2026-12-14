@@ -1,185 +1,55 @@
-# EnvFactory Quick Start Guide
+# Quick Start
 
-EnvFactory is a Python package for building stateful API environment verifiers and generating calibrated trajectories for training agentic systems on tool-use tasks.
+This page follows the test in `tests/test_envfactory.py` and uses the example API in `tests/fixtures/task_api.yaml` (create a project; create, list, get and delete tasks). Run it from the repository root after [installing](installation.md).
 
-## Installation
-
-```bash
-pip install envfactory
-```
-
-Or install from source:
-
-```bash
-git clone <repository>
-cd envfactory
-pip install -e .
-```
-
-## Core Concepts
-
-- **Schema Ingestion**: Load and normalize OpenAPI specifications
-- **Dependency Inference**: Automatically detect parameter dependencies between endpoints
-- **Environment Verification**: Validate API interactions and resolve stateful parameters
-- **Trajectory Sampling**: Generate realistic sequences of API calls for training
-
-## Quick Start Examples
-
-### Example 1: Load and Verify an API Schema
+## Verify dependencies and sample call sequences
 
 ```python
-from envfactory.schema_ingestion import SchemaIngestion
-from envfactory.environment_verifier import EnvironmentVerifier
-from envfactory.dependency_inference import DependencyInference
-
-# Load API specification
-ingester = SchemaIngestion()
-spec = ingester.load("https://api.example.com/openapi.json")
-
-# Infer parameter dependencies
-inferencer = DependencyInference()
-dependency_graph = inferencer.infer(spec.endpoints)
-
-# Verify the environment
-verifier = EnvironmentVerifier()
-verified_dag = verifier.verify(spec)
-
-# Check verification results
-print("Confirmed edges:", verifier.confirmed_edges())
-print("Unconfirmed edges:", verifier.unconfirmed_edges())
-```
-
-### Example 2: Track Session State During API Calls
-
-```python
-from envfactory.session_state import SessionState, UnresolvableParameterError
-from envfactory.schema_ingestion import SchemaIngestion
-import networkx as nx
-
-# Load specification and setup
-ingester = SchemaIngestion()
-spec = ingester.load("path/to/openapi.yaml")
-
-# Initialize session state tracker
-session = SessionState()
-
-# Store values from API responses
-session.store("create_user", "user_id", 12345)
-session.store("create_user", "email", "user@example.com")
-
-# Retrieve stored values
-user_id = session.get("create_user", "user_id")
-has_email = session.has("create_user", "email")
-
-# Resolve endpoint parameters using stored state and dependency graph
-endpoint = spec.endpoints[0]  # Your target endpoint
-dag = nx.DiGraph()  # Your dependency graph
-
-try:
-    resolved_params = session.resolve_params(endpoint, dag)
-    print("Resolved parameters:", resolved_params)
-except UnresolvableParameterError as e:
-    print(f"Cannot resolve parameters: {e}")
-
-# View all stored values
-all_state = session.all_values()
-print("Full session state:", all_state)
-```
-
-### Example 3: Run Sandbox Server and Sample Trajectories
-
-```python
+from envfactory import EnvironmentVerifier, TrajectorySynthesizer
 from envfactory.sandbox_server import SandboxServer
-from envfactory.trajectory_sampler import TrajectorySampler
+from envfactory.schema_ingestion import SchemaIngester
 
-# Initialize and start sandbox server
+spec = SchemaIngester().load("tests/fixtures/task_api.yaml")
+
+# verify() starts its own sandbox, calls each endpoint, and stops it again.
+dag = EnvironmentVerifier().verify(spec)
+print(dag.confirmed_edges)      # list of (producer, consumer) operation ids
+
+# Sampling replays calls against a running server.
 sandbox = SandboxServer()
 base_url = sandbox.start()
-print(f"Sandbox running at: {base_url}")
-
-# Create a project and task
-project_id = sandbox.create_project()
-task_id = sandbox.create_task(project_id)
-
-# List and retrieve tasks
-tasks = sandbox.list_tasks(project_id)
-task_info = sandbox.get_task(task_id)
-
-# Sample trajectories for training
-sampler = TrajectorySampler()
-trajectory_depth = sampler.depth()
-
-# Generate a sample trajectory
-trajectory = sampler.sample(
-    endpoint_graph=dag,
-    session_state=session,
-    max_depth=trajectory_depth
-)
-
-# Clean up
-sandbox.delete_task(task_id)
-sandbox.stop()
+try:
+    sampler = TrajectorySynthesizer(base_url)   # the class is TrajectorySampler
+    traces = sampler.sample(dag, min_depth=2, max_depth=3, n_trajectories=3)
+    for trace in traces:
+        print(trace.depth, [step.endpoint_id for step in trace.steps])
+finally:
+    sandbox.stop()
 ```
 
-## Common Workflows
+The first line printed is the list of confirmed dependencies. For the example file it is:
 
-### Workflow: End-to-End Environment Setup
+```text
+[('createProject', 'listTasks'), ('createProject', 'createTask'), ('listTasks', 'getTask'), ('listTasks', 'deleteTask')]
+```
+
+Then one line per trace gives its length and the endpoint names in order, for example `2 ['createProject', 'createTask']`. The traces are random, so they differ between runs. The Flask sandbox also logs each request it receives to the console.
+
+## Session state
+
+`SessionState` stores values taken from responses, keyed by endpoint and field:
 
 ```python
-from envfactory.schema_ingestion import SchemaIngestion
-from envfactory.dependency_inference import DependencyInference
-from envfactory.environment_verifier import EnvironmentVerifier
 from envfactory.session_state import SessionState
 
-# 1. Load API schema
-ingester = SchemaIngestion()
-spec = ingester.load("my_api_spec.json")
-
-# 2. Infer dependencies
-inferencer = DependencyInference()
-graph = inferencer.infer(spec.endpoints)
-
-# 3. Verify environment
-verifier = EnvironmentVerifier()
-verified = verifier.verify(spec)
-
-# 4. Initialize session for stateful interactions
-session = SessionState()
-
-print("✓ Environment ready for trajectory generation")
+state = SessionState()
+state.store("createProject", "id", "abc123")
+state.get("createProject", "id")      # "abc123"
+state.has("createProject", "id")      # True
 ```
 
-## Error Handling
+`state.resolve_params(endpoint, dag)` fills an endpoint's path and query parameters from the edges of a graph and raises `UnresolvableParameterError` if a required one cannot be found.
 
-```python
-from envfactory.session_state import UnresolvableParameterError
+## Limits
 
-session = SessionState()
-
-try:
-    # Attempt to resolve parameters
-    params = session.resolve_params(endpoint, dag)
-except UnresolvableParameterError as e:
-    # Handle missing dependencies
-    print(f"Parameter resolution failed: {e}")
-    # Manually populate required state
-    session.store("endpoint_id", "required_field", value)
-```
-
-## Key Classes and Functions
-
-| Module | Key Items |
-|--------|-----------|
-| `schema_ingestion` | `SchemaIngestion.load()` - Load OpenAPI specs |
-| `dependency_inference` | `DependencyInference.infer()` - Build dependency graphs |
-| `environment_verifier` | `EnvironmentVerifier.verify()`, `.confirmed_edges()`, `.unconfirmed_edges()` |
-| `session_state` | `SessionState.store()`, `.get()`, `.resolve_params()`, `UnresolvableParameterError` |
-| `sandbox_server` | `SandboxServer.start()`, `.stop()`, `.create_project()`, `.create_task()` |
-| `trajectory_sampler` | `TrajectorySampler.sample()`, `.depth()` |
-
-## Next Steps
-
-- Review the test suite in `tests/` for additional usage patterns
-- Consult module docstrings for detailed parameter descriptions
-- Configure sandbox server endpoints for your API environment
-- Tune trajectory sampling parameters for your training dataset
+The sandbox is a fixed task-management API and does not follow your specification, so only an API with the same routes can have its dependencies confirmed. See the [home page](../index.md#a-limit-to-know-about).

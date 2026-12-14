@@ -1,110 +1,23 @@
-# Research Background
+# Research Notes
 
-## The Problem: Training Robust Tool-Use Agents at Scale
+## The problem
 
-Recent advances in large language models (LLMs) have demonstrated remarkable capabilities in instruction following and reasoning. However, deploying these models as autonomous agents that reliably interact with external tools—APIs, databases, file systems, and software interfaces—remains a critical challenge. The core difficulties are:
+A tool-using agent has to call an API in a valid order: some calls need a value that an earlier call returned, such as a project id before a task can be created. Training or testing such an agent needs call sequences that respect those orderings, and writing them by hand for each API is slow.
 
-1. **Specification Gap**: Real-world APIs are complex, stateful, and often poorly documented. Agents must learn not just *how* to call tools, but *when* they can be called, what preconditions must hold, and how to recover from failures.
+## What this repository does about it
 
-2. **Trajectory Quality**: Existing agent training datasets (webshop interactions, tool-use benchmarks) are either hand-crafted at small scale or generated with insufficient fidelity to real API semantics. This leads to agents that memorize patterns but fail to generalize to novel tool configurations.
+EnvFactory guesses the orderings from an OpenAPI description, tries them against a local server, and samples call sequences along the ones that worked. See [Architecture](architecture.md) for the steps.
 
-3. **Verification Bottleneck**: There is no systematic way to validate whether a synthetic trajectory (agent action sequence) is actually executable against a real or simulated API. Most work assumes ground-truth oracle feedback, which is infeasible for diverse, evolving tool ecosystems.
+The guess is a name heuristic. It matches a path parameter (for example `task_id`) to a response field of another endpoint (for example `id` or `task_id`) by name similarity and type. The check is whether the dependent call returns a 2xx status on the sandbox server. Because that server is a fixed task-management API, the check is meaningful only for APIs with the same routes.
 
-4. **Reproducibility and Calibration**: Training robust agents requires calibrated, reproducible environments. Current approaches either use brittle hand-coded simulators or expensive live API interaction, making iteration slow and sample-inefficient.
+## What was measured
 
-EnvFactory addresses this gap by providing infrastructure to *automatically synthesize and verify stateful executable environments from API specifications*, enabling large-scale trajectory generation with formal correctness guarantees.
+The repository has 19 tests in `tests/test_envfactory.py`. They run the pipeline on one five-endpoint example (`tests/fixtures/task_api.yaml`) and check that the endpoints are parsed, that creating a project feeds creating a task, that the sandbox server answers, and that sampled traces are produced. There is no measurement of dependency accuracy, trace diversity, or the effect of training an agent on the traces.
 
-## Related Work
+## What is not in the code
 
-### Agent Training and In-Context Learning
+Earlier versions of these notes described features that the code does not have: formal correctness guarantees, calibration of trajectories, reinforcement-learning feedback, immutable environment snapshots, a Gym-style step interface, and export to dataset formats. None of these exists. The paper in `paper/` carries a dated correction note about its own claims.
 
-The foundational work on tool-use agents built on chain-of-thought prompting (Wei et al., 2022) and reinforcement learning from human feedback (Christiano et al., 2023). Subsequent work explored structured reasoning for tool selection and parameter binding:
+## Related work
 
-- **ReAct** (Yao et al., 2023) introduced interleaving reasoning and action to improve tool-use trajectories, but still relied on online interaction.
-- **ToolFormer** (Schick et al., 2023) fine-tuned language models to call tools, but required oracle-annotated training data.
-- **Gorilla** (Patil et al., 2023) trained specialized models on curated API call sequences, but did not address state management or constraint verification.
-
-These works assume access to ground-truth feedback about whether actions succeed or fail. EnvFactory automates and scales the generation of this feedback signal.
-
-### Executable Environment Simulation
-
-Prior work on simulating interactive environments for RL falls into several categories:
-
-- **Hand-coded Simulators** (e.g., TextWorld, ALFWorld) provide rich but inflexible environments. Extending them to new APIs requires manual engineering.
-- **OpenAPI/Swagger Interpretation** (Hao et al., 2023; Patil et al., 2023) parse API specifications to generate basic call graphs, but do not enforce stateful preconditions or handle API state evolution.
-- **Schema-Guided Semantic Parsing** (Iyer et al., 2019) extracts structured representations of tool calls from text, but without runtime verification.
-
-EnvFactory differs by treating API specifications as *executable contracts*: each endpoint is compiled into a verifiable constraint system with state tracking, enabling trajectory validation without manual oracle annotation.
-
-### Trajectory Synthesis and Data Generation
-
-Several recent efforts focus on generating synthetic training data for agents:
-
-- **Generative Agent Simulation** (Park et al., 2023) creates believable agent behaviors in constrained spaces but does not address deterministic API contracts.
-- **Self-Play RL** (Silver et al., 2017; Team et al., 2023) improves agent robustness but requires a well-defined reward function, which is difficult to specify for tool-use without executable verification.
-- **Trajectory Stitching** (Nakano et al., 2022) combines fragments of trajectories, but assumes fragments are valid in isolation—fails for stateful APIs.
-
-EnvFactory provides the missing piece: a systematic way to generate *valid*, *diverse*, *reproducible* trajectories by coupling specification-driven simulation with lightweight RL feedback.
-
-### API Specification and Formal Verification
-
-The formal methods and programming languages communities have extensive work on API contracts:
-
-- **Design by Contract** (Meyer, 1988) established precondition and postcondition reasoning. JSON Schema (Wright & Andrews, 2020) operationalizes this for REST APIs.
-- **Model-Based Testing** (Utting & Legeard, 2006) uses state machines to generate test sequences. SMT solvers (de Moura & Bjørner, 2008) can verify constraint satisfaction.
-
-EnvFactory applies these techniques specifically to the agent training domain: it interprets OpenAPI specifications as state machines with constraints, generates trajectories that respect those constraints, and verifies executable correctness.
-
-## How EnvFactory Advances the Field
-
-### 1. Specification-Driven Synthesis
-
-Rather than hand-coding simulators or relying on fragile oracle feedback, EnvFactory parses OpenAPI/YAML specifications into executable state machines. Each API endpoint becomes a verifiable transition with:
-- **Input schema validation** (JSONSchema)
-- **Precondition checking** (e.g., "resource must exist")
-- **State mutation** (e.g., "mark resource as deleted")
-- **Output generation** (realistic, reproducible fake data via Faker)
-
-This allows training on new APIs with zero additional engineering.
-
-### 2. Robust Trajectory Calibration
-
-Trajectories are generated via a feedback loop:
-1. **Sample** candidate action sequences from an agent policy or random walk
-2. **Simulate** each sequence in the executable environment, tracking state
-3. **Verify** whether the sequence is valid (all preconditions met, no constraint violations)
-4. **Reweight** or filter trajectories based on validity, enabling RL objectives that optimize for both success *and* robustness
-
-This replaces ad-hoc oracle annotation with systematic, reproducible verification.
-
-### 3. Scalability Through Stateless Decoupling
-
-Most API simulators maintain a single shared global state, limiting parallelism. EnvFactory uses **immutable environment snapshots**: each trajectory is evaluated in an isolated state context, enabling:
-- Parallel environment rollouts
-- Efficient batch trajectory generation
-- Deterministic reproducibility (same seed → same trajectory)
-
-### 4. Integration with Existing Tools
-
-Rather than reinventing the agent training pipeline, EnvFactory is designed as a composable building block:
-- **Specification Input**: OpenAPI 3.0 YAML/JSON
-- **Environment Output**: Gym-compatible step interface (observation, reward, done, info)
-- **Trajectory Format**: Standard JSON compatible with HuggingFace Datasets, LangChain, and custom RL frameworks
-
-This allows seamless integration with existing agent training stacks.
-
-## References
-
-Christiano, P., Shlegeris, B., & Amodei, D. (2023). Reinforcement learning from human feedback. *arXiv preprint arXiv:1909.08383*.
-
-de Moura, L., & Bjørner, N. (2008). Z3: An efficient SMT solver. In *International conference on tools and algorithms for the construction and analysis of systems* (pp. 337-340). Springer, Berlin, Heidelberg.
-
-Hao, S., Tan, T., Bansal, G., Zhang, T., Rohrbach, M., & Sun, Y. (2023). ToolLLM: Facilitating large language models to master 16000+ real-world APIs. *arXiv preprint arXiv:2307.16789*.
-
-Iyer, S., Konstas, I., Cheung, A., & Zettlemoyer, L. (2019). Learning a neural semantic parser from user feedback. *arXiv preprint arXiv:1906.04284*.
-
-Meyer, B. (1988). Object-oriented software construction. *Prentice Hall*.
-
-Nakano, R., Hilton, J., Balaji, S., Wu, J., Ouyang, L., Kim, C., ... & Henighan, T. (2022). Webgpt: Browser-assisted question-answering with human feedback. *arXiv preprint arXiv:2112.09332*.
-
-Park, J. S., O'Brien, J., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: Interactive simulacra of human behavior. *arXiv pre
+The repository does not implement a particular earlier paper. Work on the same problem includes Toolformer (Schick et al., 2023, arXiv:2302.04761), which trains a model to decide when to call tools; ReAct (Yao et al., 2022, arXiv:2210.03629), which interleaves reasoning with actions; Gorilla (Patil et al., 2023, arXiv:2305.15334), which trains a model on API calls; and ToolLLM (Qin et al., 2023, arXiv:2307.16789), which builds a large set of real API calls for training. These are cited as background; EnvFactory has not been compared with any of them.

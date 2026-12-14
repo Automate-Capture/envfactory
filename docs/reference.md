@@ -1,325 +1,108 @@
-# EnvFactory API Reference
+# API Reference
 
-EnvFactory is a Python package for stateful API environment verification and calibrated trajectory synthesis. It enables systematic testing and validation of API workflows with dependency inference, state management, and trajectory sampling.
+All modules are under `src/envfactory/`. The names below are the ones the code defines. `EnvFactory` is another name for `EnvironmentVerifier`, and `TrajectorySynthesizer` is another name for `TrajectorySampler`; both aliases are exported from `envfactory`.
 
----
+## `schema_ingestion`
 
-## `src/envfactory/dependency_inference.py`
+### `SchemaIngester.load(path_or_url: str) -> NormalizedSpec`
 
-Module for inferring dependencies between API endpoints.
+Reads an OpenAPI 3 or Swagger 2 document from a file path or a URL (YAML or JSON) and returns a `NormalizedSpec`.
 
-### `infer(endpoints: list[EndpointDef]) -> nx.DiGraph`
-
-Analyzes a list of endpoint definitions and infers their dependencies, returning a directed graph where edges represent data flow between endpoints.
-
-**Parameters:**
-- `endpoints` (list[EndpointDef]): List of endpoint definitions to analyze
-
-**Returns:**
-- `nx.DiGraph`: A directed graph where nodes are endpoint IDs and edges indicate dependencies
-
-**Example:**
 ```python
-from envfactory.dependency_inference import DependencyInference
-from envfactory.schema_ingestion import SchemaIngestion
+from envfactory.schema_ingestion import SchemaIngester
 
-ingester = SchemaIngestion()
-spec = ingester.load("api_schema.yaml")
-
-inferrer = DependencyInference()
-dependency_graph = inferrer.infer(spec.endpoints)
-
-# Print dependency edges
-for source, target in dependency_graph.edges():
-    print(f"{source} -> {target}")
+spec = SchemaIngester().load("tests/fixtures/task_api.yaml")
+print(len(spec.endpoints))                       # 5
+print([ep.operation_id for ep in spec.endpoints])
 ```
 
----
+Data classes: `NormalizedSpec(title, version, base_url, endpoints)`, `EndpointDef(method, path, operation_id, path_params, query_params, request_body_schema, response_schemas)`, `ParamDef(name, location, schema_type, required, schema)`.
 
-## `src/envfactory/environment_verifier.py`
+## `dependency_inference`
 
-Module for verifying API environments and managing confirmed/unconfirmed dependencies.
+### `DependencyInferrer.infer(endpoints: list[EndpointDef]) -> nx.DiGraph`
 
-### `confirmed_edges() -> list[tuple[str, str]]`
+Returns a graph with one node per `operation_id`. Edges run from the endpoint that produces a value to the one that needs it and carry `param_name`, `source_field`, `score`, `confirmed` and `parameter_bindings`.
 
-Returns a list of confirmed dependency edges that have been validated.
-
-**Returns:**
-- `list[tuple[str, str]]`: List of tuples representing confirmed edges (source_endpoint, target_endpoint)
-
-**Example:**
 ```python
-from envfactory.environment_verifier import EnvironmentVerifier
+from envfactory.dependency_inference import DependencyInferrer
+from envfactory.schema_ingestion import SchemaIngester
 
-verifier = EnvironmentVerifier()
-confirmed = verifier.confirmed_edges()
-print(f"Confirmed edges: {confirmed}")
+spec = SchemaIngester().load("tests/fixtures/task_api.yaml")
+graph = DependencyInferrer().infer(spec.endpoints)
+for producer, consumer, data in graph.edges(data=True):
+    print(producer, "->", consumer, data["param_name"], data["score"])
 ```
 
----
+## `environment_verifier`
 
-### `unconfirmed_edges() -> list[tuple[str, str]]`
+### `EnvironmentVerifier(sandbox: SandboxServer | None = None)`
 
-Returns a list of unconfirmed dependency edges pending validation.
+### `EnvironmentVerifier.verify(spec: NormalizedSpec) -> VerifiedDAG`
 
-**Returns:**
-- `list[tuple[str, str]]`: List of tuples representing unconfirmed edges (source_endpoint, target_endpoint)
+Infers the graph and checks it by calling the endpoints on a sandbox server. Without a `sandbox` argument it starts and stops its own.
 
-**Example:**
 ```python
-verifier = EnvironmentVerifier()
-unconfirmed = verifier.unconfirmed_edges()
-print(f"Unconfirmed edges: {unconfirmed}")
+from envfactory import EnvironmentVerifier
+from envfactory.schema_ingestion import SchemaIngester
+
+spec = SchemaIngester().load("tests/fixtures/task_api.yaml")
+dag = EnvironmentVerifier().verify(spec)
+print(dag.confirmed_edges)
+print(dag.unconfirmed_edges)
+print(dag.failures)
 ```
 
----
+### `VerifiedDAG`
 
-### `verify(spec: NormalizedSpec) -> VerifiedDAG`
+A data class with `graph` (`nx.DiGraph`), `session_state` (`SessionState`), `failures` (list of dicts with `consumer`, `producer`, `param`, `status`), and two properties, `confirmed_edges` and `unconfirmed_edges`, each a list of `(producer, consumer)` pairs. They are properties, not methods: write `dag.confirmed_edges`, not `dag.confirmed_edges()`.
 
-Verifies a normalized API specification and returns a validated directed acyclic graph of dependencies.
+## `sandbox_server`
 
-**Parameters:**
-- `spec` (NormalizedSpec): A normalized API specification
+### `SandboxServer(host="127.0.0.1", port=0)`
 
-**Returns:**
-- `VerifiedDAG`: A verified DAG containing confirmed endpoint dependencies
+`start() -> str` starts a Flask server in a thread and returns its base URL (port 0 picks a free port). `stop() -> None` shuts it down. The server has five fixed routes and no other methods: `POST /projects`, `POST /projects/<project_id>/tasks`, `GET /projects/<project_id>/tasks`, `GET /tasks/<task_id>` and `DELETE /tasks/<task_id>`.
 
-**Example:**
 ```python
-from envfactory.schema_ingestion import SchemaIngestion
-from envfactory.environment_verifier import EnvironmentVerifier
-
-ingester = SchemaIngestion()
-spec = ingester.load("api_schema.yaml")
-
-verifier = EnvironmentVerifier()
-verified_dag = verifier.verify(spec)
-
-print(f"Verified DAG: {verified_dag}")
-```
-
----
-
-## `src/envfactory/sandbox_server.py`
-
-Module for managing a sandbox server environment with projects and tasks.
-
-### `create_project()`
-
-Creates a new project in the sandbox environment.
-
-**Returns:**
-- `str`: Project ID of the newly created project
-
-**Example:**
-```python
+import requests
 from envfactory.sandbox_server import SandboxServer
 
 server = SandboxServer()
-server.start()
-
-project_id = server.create_project()
-print(f"Created project: {project_id}")
-```
-
----
-
-### `create_task(project_id: str)`
-
-Creates a new task within a specified project.
-
-**Parameters:**
-- `project_id` (str): ID of the project in which to create the task
-
-**Returns:**
-- `str`: Task ID of the newly created task
-
-**Example:**
-```python
-server = SandboxServer()
-server.start()
-
-project_id = server.create_project()
-task_id = server.create_task(project_id)
-print(f"Created task: {task_id}")
-```
-
----
-
-### `list_tasks(project_id: str)`
-
-Lists all tasks in a specified project.
-
-**Parameters:**
-- `project_id` (str): ID of the project
-
-**Returns:**
-- `list[str]`: List of task IDs in the project
-
-**Example:**
-```python
-server = SandboxServer()
-server.start()
-
-project_id = server.create_project()
-task_ids = server.list_tasks(project_id)
-print(f"Tasks in project: {task_ids}")
-```
-
----
-
-### `get_task(task_id: str)`
-
-Retrieves details of a specific task.
-
-**Parameters:**
-- `task_id` (str): ID of the task to retrieve
-
-**Returns:**
-- `dict`: Task details
-
-**Example:**
-```python
-server = SandboxServer()
-server.start()
-
-project_id = server.create_project()
-task_id = server.create_task(project_id)
-task_details = server.get_task(task_id)
-print(f"Task details: {task_details}")
-```
-
----
-
-### `delete_task(task_id: str)`
-
-Deletes a specific task.
-
-**Parameters:**
-- `task_id` (str): ID of the task to delete
-
-**Returns:**
-- `None`
-
-**Example:**
-```python
-server = SandboxServer()
-server.start()
-
-project_id = server.create_project()
-task_id = server.create_task(project_id)
-server.delete_task(task_id)
-print(f"Task {task_id} deleted")
-```
-
----
-
-### `start(self) -> str`
-
-Starts the sandbox server.
-
-**Returns:**
-- `str`: URL/address of the running server
-
-**Example:**
-```python
-server = SandboxServer()
-url = server.start()
-print(f"Server started at: {url}")
-```
-
----
-
-### `stop(self) -> None`
-
-Stops the sandbox server.
-
-**Returns:**
-- `None`
-
-**Example:**
-```python
-server = SandboxServer()
-server.start()
-# ... do work ...
-server.stop()
-print("Server stopped")
-```
-
----
-
-## `src/envfactory/schema_ingestion.py`
-
-Module for loading and normalizing API schemas.
-
-### `load(path_or_url: str) -> NormalizedSpec`
-
-Loads an API schema from a file path or URL and returns a normalized specification.
-
-**Parameters:**
-- `path_or_url` (str): File path (e.g., `"schema.yaml"`) or URL to the API schema
-
-**Returns:**
-- `NormalizedSpec`: A normalized API specification object
-
-**Example:**
-```python
-from envfactory.schema_ingestion import SchemaIngestion
-
-ingester = SchemaIngestion()
-
-# Load from file
-spec = ingester.load("openapi.yaml")
-print(f"Loaded {len(spec.endpoints)} endpoints")
-
-# Load from URL
-spec = ingester.load("https://example.com/api/spec.json")
-```
-
----
-
-## `src/envfactory/session_state.py`
-
-Module for managing session state across API calls and resolving parameters.
-
-### `UnresolvableParameterError`
-
-Exception raised when a parameter cannot be resolved during execution.
-
-**Example:**
-```python
-from envfactory.session_state import UnresolvableParameterError, SessionState
-
-state = SessionState()
-
+base = server.start()
 try:
-    params = state.resolve_params(endpoint, dag)
-except UnresolvableParameterError as e:
-    print(f"Failed to resolve parameters: {e}")
+    project = requests.post(f"{base}/projects", json={"name": "demo"}).json()
+    task = requests.post(f"{base}/projects/{project['id']}/tasks", json={"title": "t"}).json()
+    print(requests.get(f"{base}/tasks/{task['id']}").status_code)   # 200
+finally:
+    server.stop()
 ```
 
----
+## `session_state`
 
-### `store(endpoint_id: str, field_name: str, value: Any) -> None`
+### `SessionState`
 
-Stores a value in the session state for an endpoint field.
+`store(endpoint_id, field_name, value)`, `get(endpoint_id, field_name)` (returns `None` if absent), `has(endpoint_id, field_name)`, `all_values()` (a copy of the dictionary) and `resolve_params(endpoint, dag) -> dict`.
 
-**Parameters:**
-- `endpoint_id` (str): ID of the endpoint
-- `field_name` (str): Name of the field to store
-- `value` (Any): Value to store
+### `UnresolvableParameterError(endpoint_id, param_name)`
 
-**Returns:**
-- `None`
+Raised by `resolve_params` when a required path parameter has no stored value on any incoming edge.
 
-**Example:**
 ```python
 from envfactory.session_state import SessionState
 
 state = SessionState()
-state.store("list_users", "user_id", 12345)
+state.store("createProject", "id", "abc123")
+print(state.get("createProject", "id"))      # abc123
 ```
 
----
+## `trajectory_sampler`
 
-###
+### `TrajectorySampler(base_url: str)`
+
+### `TrajectorySampler.sample(dag, min_depth=2, max_depth=5, n_trajectories=5) -> list[ExecutionTrace]`
+
+Random walks over `dag.graph`, calling each endpoint on the server at `base_url`. The server must be running and must serve the routes of the endpoints in the graph.
+
+`ExecutionTrace` has `steps` (list of `ExecutionStep`), `success` (false if any step returned 400 or more) and the property `depth` (number of steps). `ExecutionStep` has `endpoint_id`, `method`, `path`, `resolved_url`, `request_body`, `status_code`, `response_data` and `resolved_params`.
+
+See the [Quick Start](getting-started/quick-start.md) for a complete run.

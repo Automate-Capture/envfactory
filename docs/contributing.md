@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to EnvFactory!
+EnvFactory is an experimental project. Changes that fix a defect or add a test are welcome.
 
 ## Development Setup
 

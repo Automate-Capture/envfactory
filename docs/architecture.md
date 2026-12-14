@@ -1,137 +1,47 @@
-# EnvFactory Architecture
+# Architecture
 
-## System Overview
-
-EnvFactory is a Python package designed to enable stateful API environment verification and calibrated trajectory synthesis for training agentic systems on tool-use tasks. The system ingests OpenAPI specifications, infers dependency graphs between API endpoints, verifies those dependencies through sandbox execution, maintains session state across multi-step API interactions, and generates realistic training trajectories. By combining schema validation, dependency analysis, sandboxed execution, and trajectory sampling, EnvFactory provides a complete pipeline for building and testing complex multi-step API interaction scenarios.
-
-## Module Dependency Diagram
+EnvFactory is five small modules in `src/envfactory/`. Data moves through them in one direction: an OpenAPI file becomes a list of endpoint definitions, then a graph of candidate dependencies, then the same graph with each edge marked confirmed or not, then traces.
 
 ```mermaid
-graph TB
-    SchemaIngest["schema_ingestion.SchemaLoader<br/>load(path_or_url) → NormalizedSpec"]
-    DepInf["dependency_inference.DependencyInferencer<br/>infer(endpoints) → nx.DiGraph"]
-    SessionState["session_state.SessionStateManager<br/>store/get/resolve_params"]
-    EnvVerifier["environment_verifier.EnvironmentVerifier<br/>verify(spec) → VerifiedDAG"]
-    SandboxServer["sandbox_server.SandboxServer<br/>create_project/task<br/>start/stop"]
-    TrajSampler["trajectory_sampler.TrajectorySampler<br/>sample() → Trajectory<br/>depth() → int"]
-    InitModule["__init__.py<br/>Public API exports"]
-
-    SchemaIngest -->|NormalizedSpec| DepInf
-    SchemaIngest -->|NormalizedSpec| EnvVerifier
-    DepInf -->|nx.DiGraph| EnvVerifier
-    EnvVerifier -->|VerifiedDAG| TrajSampler
-    SessionState -->|Parameter resolution| TrajSampler
-    SandboxServer -->|Sandbox execution| EnvVerifier
-    SandboxServer -->|Request/Response data| SessionState
-    TrajSampler -->|Verified trajectories| InitModule
-    EnvVerifier -->|VerifiedDAG| InitModule
-
-    style InitModule fill:#e1f5ff
-    style SchemaIngest fill:#f3e5f5
-    style DepInf fill:#f3e5f5
-    style EnvVerifier fill:#fff3e0
-    style SandboxServer fill:#e8f5e9
-    style SessionState fill:#fce4ec
-    style TrajSampler fill:#f1f8e9
+graph LR
+    A["SchemaIngester.load<br/>OpenAPI file or URL"] -->|NormalizedSpec| B["DependencyInferrer.infer<br/>candidate graph"]
+    B -->|nx.DiGraph| C["EnvironmentVerifier.verify<br/>calls the sandbox"]
+    S["SandboxServer<br/>fixed task API"] --- C
+    C -->|VerifiedDAG| D["TrajectorySampler.sample<br/>random walks"]
+    S --- D
+    D --> E["list of ExecutionTrace"]
+    ST["SessionState"] --- C
+    ST --- D
 ```
 
-## Module Descriptions
+## Modules
 
-### `schema_ingestion.py`
-**Role:** Entry point for specification loading and normalization.
+### `schema_ingestion`
 
-The `SchemaLoader` class handles ingestion of API specifications from files or URLs, transforming raw OpenAPI/schema documents into a normalized internal representation (`NormalizedSpec`). This module abstracts away format-specific parsing and provides a uniform interface for downstream modules to work with standardized endpoint definitions, parameter schemas, and response structures.
+`SchemaIngester.load(path_or_url)` reads an OpenAPI 3 or Swagger 2 document (YAML or JSON, from a file or a URL), resolves `$ref` references and returns a `NormalizedSpec` with a title, version, base URL and a list of `EndpointDef` objects. Each `EndpointDef` has the method, path, `operation_id`, path and query parameters (`ParamDef`), the request body schema and the response schemas by status code.
 
-**Key Methods:**
-- `load(path_or_url: str) → NormalizedSpec`: Parse and normalize a specification
+### `dependency_inference`
 
-### `dependency_inference.py`
-**Role:** Construct dependency graphs between API endpoints.
+`DependencyInferrer.infer(endpoints)` returns a `networkx.DiGraph` with one node per endpoint. For each path parameter of an endpoint it looks through the fields of the 2xx responses of the other endpoints and picks the best match by name similarity and type. The match becomes an edge from the producer to the consumer, carrying `param_name`, `source_field`, `score` and `confirmed=False`. It also links `POST` endpoints to the `PUT`, `PATCH` and `DELETE` endpoints under their path. The matching is a name heuristic: nothing checks that the two fields mean the same thing.
 
-The `DependencyInferencer` class analyzes endpoint definitions to determine which endpoints depend on data produced by other endpoints. It examines request parameters, response structures, and semantic relationships to build a directed acyclic graph (DAG) where edges represent data dependencies. This graph enables topological ordering and ensures endpoints are executed in valid sequences.
+### `environment_verifier`
 
-**Key Methods:**
-- `infer(endpoints: list[EndpointDef]) → nx.DiGraph`: Generate dependency graph from endpoint definitions
+`EnvironmentVerifier.verify(spec)` infers the graph, starts a `SandboxServer` (unless one was passed to the constructor), and calls each endpoint in topological order with a fake request body made by `faker`. Responses are stored in a `SessionState`. When a consumer returns a 2xx status, the edges whose parameter it filled are marked `confirmed`. A 4xx or 5xx status is recorded in `failures` and retried once with a value of the same name from any other endpoint. The result is a `VerifiedDAG` with `graph`, `session_state`, `failures`, `confirmed_edges` and `unconfirmed_edges`.
 
-### `environment_verifier.py`
-**Role:** Validate and confirm dependency edges through sandbox execution.
+### `sandbox_server`
 
-The `EnvironmentVerifier` class tests hypothesized dependencies by executing API calls in a controlled sandbox environment. It distinguishes between confirmed edges (validated through actual execution) and unconfirmed edges (inferred but not yet tested). The `verify()` method produces a `VerifiedDAG` containing only endpoints and dependencies that have passed validation.
+`SandboxServer` runs a Flask app in a thread on `127.0.0.1`. `start()` returns the base URL and `stop()` shuts it down. The app is a fixed in-memory task-management API: `POST /projects`, `POST /projects/<id>/tasks`, `GET /projects/<id>/tasks`, `GET /tasks/<id>` and `DELETE /tasks/<id>`. It does not read the specification you give the verifier.
 
-**Key Methods:**
-- `verify(spec: NormalizedSpec) → VerifiedDAG`: Execute verification and return validated dependency graph
-- `confirmed_edges() → list[tuple[str, str]]`: Retrieve validated dependencies
-- `unconfirmed_edges() → list[tuple[str, str]]`: Retrieve unvalidated dependencies
+### `session_state`
 
-### `sandbox_server.py`
-**Role:** Provide isolated execution environment for API testing and verification.
+`SessionState` is a dictionary keyed by (endpoint id, field name): `store`, `get`, `has`, `all_values`, and `resolve_params(endpoint, dag)`, which fills an endpoint's path and query parameters from the edges of the graph. It raises `UnresolvableParameterError` when a required parameter has no value. It holds values only; it does not roll anything back.
 
-The `SandboxServer` class manages a Flask-based sandbox that mimics real API behavior while isolating verification runs from production systems. It supports project and task management, allowing multiple verification runs to be organized hierarchically. The sandbox captures request/response data for state management and enables controlled, repeatable API execution.
+### `trajectory_sampler`
 
-**Key Methods:**
-- `start() → str`: Launch sandbox server, return base URL
-- `stop() → None`: Shut down sandbox server
-- `create_project() → str`: Create a new project container
-- `create_task(project_id: str) → str`: Create a task under a project
-- `list_tasks(project_id: str) → list`: List all tasks in a project
-- `get_task(task_id: str) → dict`: Retrieve task details
-- `delete_task(task_id: str) → None`: Remove a task
+`TrajectorySampler(base_url).sample(dag, min_depth, max_depth, n_trajectories)` makes one random walk per trajectory. It starts at a node with no incoming edge, calls the endpoint against the server, and moves to a successor, preferring confirmed edges and weighting by the edge score. It returns a list of `ExecutionTrace`, each holding `ExecutionStep` records and a `success` flag that is false if any step returned a status of 400 or more.
 
-### `session_state.py`
-**Role:** Maintain stateful context across multi-step API interactions.
+## What the code does not do
 
-The `SessionStateManager` class tracks extracted parameter values and response data from executed API calls, enabling subsequent calls to reference earlier results. It handles parameter resolution by querying the dependency graph to determine which upstream endpoints must be called first, and raises `UnresolvableParameterError` when circular dependencies or missing data prevent resolution.
-
-**Key Methods:**
-- `store(endpoint_id: str, field_name: str, value: Any) → None`: Cache extracted value
-- `get(endpoint_id: str, field_name: str) → Any`: Retrieve cached value
-- `has(endpoint_id: str, field_name: str) → bool`: Check value availability
-- `resolve_params(endpoint: EndpointDef, dag: nx.DiGraph) → dict[str, Any]`: Resolve all parameters for an endpoint from stored state
-- `all_values() → dict[tuple[str, str], Any]`: Export complete state snapshot
-
-### `trajectory_sampler.py`
-**Role:** Generate realistic multi-step API interaction trajectories for training.
-
-The `TrajectorySampler` class synthesizes training trajectories by sampling sequences of API calls from the verified dependency graph. It respects dependencies, leverages session state for parameter resolution, and calibrates trajectory complexity (depth) based on the verified DAG structure. Sampled trajectories provide input-output pairs suitable for training agentic systems.
-
-**Key Methods:**
-- `sample() → Trajectory`: Generate a single valid API interaction trajectory
-- `depth() → int`: Return the maximum depth (longest path) in the verified DAG
-
-### `__init__.py`
-**Role:** Public API surface and package initialization.
-
-Exports primary classes and functions for end-user consumption, providing a clean interface that hides internal complexity. Defines the package version and establishes which modules are part of the stable API.
-
-## Data Flow
-
-```
-User Input (OpenAPI Spec)
-    ↓
-[schema_ingestion.load]
-    ↓
-NormalizedSpec
-    ├──→ [dependency_inference.infer] → nx.DiGraph
-    │
-    └──→ [environment_verifier.verify]
-            ├── Uses: SandboxServer.start/create_project/create_task
-            ├── Executes: Test API calls via SandboxServer
-            ├── Extracts: Response data via SessionStateManager.store
-            └── Confirms: Edges → VerifiedDAG
-            
-VerifiedDAG + SessionStateManager
-    ↓
-[trajectory_sampler.sample]
-    ├── Query: dag.topological_sort()
-    ├── Resolve: session_state.resolve_params(endpoint, dag)
-    ├── Execute: Via SandboxServer (or generate synthetic calls)
-    └── Output: Trajectory (sequence of {request, response} pairs)
-    
-Trajectories → Training Data for Agentic Systems
-```
-
-**Key Integration Points:**
-
-1. **Schema → Dependencies**: `schema_ingestion` output feeds into `dependency_inference` and `environment_verifier`
-2. **Dependencies → Verification**: Inferred graph structure guides `environment_verifier` test execution
-3. **Verification → Sampling**: Verified DAG constra
+- It does not generate a server from the specification.
+- It does not train an agent, compute a reward, or provide a Gym-style interface.
+- It does not calibrate the traces to any target distribution.

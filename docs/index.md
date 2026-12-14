@@ -1,124 +1,39 @@
 # EnvFactory
 
-## Hero Section
+EnvFactory reads an OpenAPI description of a web API, works out which calls depend on which, checks those dependencies by calling a local test server, and samples sequences of calls that an agent could be trained on.
 
-<div align="center" markdown>
+**Status:** an experimental implementation, installed from source and not published to PyPI. It has a small test file (19 tests) that runs against one example API. It has not been tried on other API descriptions, and the repository records no results from training an agent.
 
-# EnvFactory
+![EnvFactory pipeline](assets/figures/pipeline-light.svg)
 
-### Synthetic environments for training robust tool-use agents via trajectory synthesis
+## The idea
 
-Build intelligent agents that master tool use through calibrated synthetic data generation and stateful API verification.
+An agent that uses tools has to call an API in the right order: a task cannot be created before the project that holds it, and the new task's id is needed to read it back. Training such an agent needs many call sequences, and writing them by hand does not scale.
 
-[Get Started](getting-started.md){ .md-button .md-button--primary }
-[View on GitHub](https://github.com){ .md-button }
+EnvFactory takes them from the API description:
 
-</div>
+1. **Read.** `SchemaIngester` parses an OpenAPI 3 or Swagger 2 file into endpoint definitions.
+2. **Infer.** `DependencyInferrer` matches a path parameter of one call (such as `task_id`) to a response field of another call (such as `id`) by name similarity and type. Each match is a candidate dependency.
+3. **Verify.** `EnvironmentVerifier` runs the calls against a sandbox server in dependency order. A dependency is marked *confirmed* when the dependent call returns a 2xx status.
+4. **Sample.** `TrajectorySampler` does weighted random walks over the graph, preferring confirmed edges, and records each walk as a trace.
 
----
-
-## Key Features
-
-<div class="grid cards" markdown>
-
--   :material-puzzle-outline: **Stateful API Environments**
-
-    Create realistic, interactive API environments with full state management. Verify agent interactions against specification constraints and catch errors before production deployment.
-
--   :material-chart-line: **Calibrated Trajectory Synthesis**
-
-    Generate diverse, high-quality training trajectories with automatic calibration. Balance exploration coverage with task complexity to optimize agent learning efficiency.
-
--   :material-tools: **Tool-Use Agent Training**
-
-    Purpose-built tooling for agentic systems that need to master complex multi-step tool interactions. Includes trajectory validation and performance metrics.
-
--   :material-network: **Network-Aware Simulation**
-
-    Model real-world dependencies and service interactions. Built on NetworkX for flexible topology definition and graph-based environment composition.
-
-</div>
-
----
-
-## Quick Install
+## Install
 
 ```bash
-pip install envfactory
+pip install git+https://github.com/Automate-Capture/envfactory.git
 ```
 
----
+Python 3.10 or later. See [Installation](getting-started/installation.md) and the [Quick Start](getting-started/quick-start.md).
 
-## What You Can Build
+## A limit to know about
 
-EnvFactory enables you to:
+The sandbox server is a fixed in-memory task-management API with five routes under `/projects` and `/tasks`. It does not read your specification. When you verify a different API, its calls go to those same routes, so calls to any other path fail and their dependencies stay unconfirmed. Verifying an arbitrary API against a matching server is not implemented.
 
-- **Generate synthetic API interactions** with calibrated difficulty and state complexity
-- **Verify agent behavior** against formal specifications before deployment
-- **Create diverse training datasets** for tool-use agents without manual annotation
-- **Simulate realistic failure modes** to train robust error-handling strategies
-- **Benchmark agent performance** across standardized environment scenarios
+## What was not measured
 
----
+The repository contains no measurement of how well inferred dependencies match the true ones, how varied the traces are, or whether an agent trained on them improves.
 
-## Getting Started
+## Links
 
-Ready to train your first agent? Head to our [Getting Started guide](getting-started.md) to:
-
-- Set up your environment
-- Create your first synthetic API environment
-- Generate training trajectories
-- Train an agent on tool-use tasks
-
-[Start Building →](getting-started.md){ .md-button .md-button--primary }
-
----
-
-## Core Components
-
-**envfactory.core**
-: Environment specification and stateful API simulation
-
-**envfactory.synthesis**
-: Calibrated trajectory generation and synthesis algorithms
-
-**envfactory.agents**
-: Training loops and agent interaction protocols
-
-**envfactory.validation**
-: Specification verification and constraint checking
-
----
-
-## Example Usage
-
-```python
-from envfactory import Environment, Agent, TrajectoryConfig
-
-# Create a synthetic API environment
-env = Environment.from_spec("payment_api.yaml")
-
-# Configure trajectory synthesis
-config = TrajectoryConfig(
-    num_trajectories=1000,
-    complexity_range=(0.3, 0.9),
-    error_injection_rate=0.15
-)
-
-# Generate training data
-trajectories = env.synthesize_trajectories(config)
-
-# Train your agent
-agent = Agent(model="gpt-4")
-agent.train(trajectories)
-```
-
----
-
-## Community
-
-Have questions? Ideas for improvements? Join our community:
-
-- :material-github: [GitHub Issues](https://github.com/envfactory/envfactory/issues)
-- :material-chat: [Discussions](https://github.com/envfactory/envfactory/discussions)
-- :material-email: [Email us](mailto:team@envfactory.dev)
+- [Source on GitHub](https://github.com/Automate-Capture/envfactory)
+- [Architecture](architecture.md), [API reference](reference.md), [Research notes](research.md)
