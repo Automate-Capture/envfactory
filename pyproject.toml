@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "envfactory"
 version = "0.1.0"
-description = "Synthetic environments for training robust tool-use agents via trajectory synthesis"
+description = "Infers dependencies between the calls of an OpenAPI-described API, checks them against a local test server, and samples call sequences"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
     { name = "Andrew Young", email = "research@automate-capture.com" },
 ]
-keywords = ["reinforcement-learning", "agent-training", "tool-use", "environment-synthesis", "api-verification"]
+keywords = ["agent-training", "tool-use", "openapi", "dependency-inference", "trajectory-sampling"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -25,6 +25,10 @@ classifiers = [
 ]
 dependencies = [
     "requests>=2.28",
+    "pyyaml",
+    "networkx",
+    "faker",
+    "flask",
 ]
 
 [project.optional-dependencies]

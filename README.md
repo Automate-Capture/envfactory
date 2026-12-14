@@ -25,17 +25,16 @@ EnvFactory gets them from the API description. It looks for places where a respo
 
 ```bash
 pip install git+https://github.com/Automate-Capture/envfactory.git
-pip install pyyaml networkx faker flask
 ```
 
-Python 3.10 or later. The distribution and the Python package are both named `envfactory`. The second line is needed because `pyproject.toml` declares only `requests`, while the code also imports `yaml`, `networkx`, `faker` and `flask`.
+Python 3.10 or later. The distribution and the Python package are both named `envfactory`. It depends on `requests`, `pyyaml`, `networkx`, `faker` and `flask`.
 
 To work on it locally:
 
 ```bash
 git clone https://github.com/Automate-Capture/envfactory.git
 cd envfactory
-pip install -e ".[dev]" pyyaml networkx faker flask
+pip install -e ".[dev]"
 pytest tests/ -v
 ```
 

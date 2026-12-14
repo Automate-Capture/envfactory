@@ -1,4 +1,4 @@
-"""EnvFactory — stateful API environment verification and trajectory synthesis."""
+"""EnvFactory: infer API call dependencies, check them on a local sandbox, sample call sequences."""
 
 __version__ = "0.1.0"
 
